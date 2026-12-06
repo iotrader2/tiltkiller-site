@@ -34,7 +34,7 @@ Match these. Don’t contradict them, and don’t “fix” older pages in passi
 
 Plain second person. Short sentences. A little funny is good. Viking asides are part of the site, and they should not bury the point.
 
-Humor never carries a result, a statistic, or a promise. (“I had a feeling” is a terrible trading plan. It is not a performance claim.) Sarcasm is welcome when it punches the behavior — tilt, revenge sizing, a stop treated as a suggestion — and not the reader.
+Humor never carries a result, a statistic, or a promise. (“I had a feeling” is a terrible trading plan. It is not a performance claim.) Keep it dry and relatable. Less is more. Don’t stack sarcastic one-liners. A line like “Being mad the last candle didn’t go your way is not research” is the register. Punch the behavior, not the reader.
 
 Educational only. Close with a disclaimer in the draft’s words, or the site’s: education and information, risk of loss, simulated results don’t predict future results.
 
