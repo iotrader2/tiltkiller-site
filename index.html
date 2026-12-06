@@ -1,104 +1,98 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TiltKiller · Stock Strategy Backtester &amp; Rules-Based Alerts</title>
-<meta name="description" content="stratBacktest (in beta) lets you build and backtest your own stock trading strategies on three years of data and test progressive exposure. stratAlerts, Discord trade alerts, is coming soon.">
+<title>TiltKiller · One Trading Workflow: Strategy, Backtest, Buy List, Alerts, Positions</title>
+<meta name="description" content="TiltKiller is one app for your whole trading process: build or pick a strategy, backtest it, get a daily buy list, intraday alerts and position tracking, then see how your live trades compare with the backtest. No setup, no trade.">
 <link rel="canonical" href="https://tiltkiller.com/">
 <meta property="og:site_name" content="TiltKiller"><meta property="og:locale" content="en_US">
 <meta property="og:type" content="website"><meta property="og:url" content="https://tiltkiller.com/">
-<meta property="og:title" content="TiltKiller · Stock Strategy Backtester &amp; Rules-Based Alerts"><meta property="og:description" content="stratBacktest (in beta) lets you build and backtest your own stock trading strategies on three years of data and test progressive exposure. stratAlerts, Discord trade alerts, is coming soon.">
+<meta property="og:title" content="TiltKiller · No setup, no trade. One app for your whole trading process."><meta property="og:description" content="Build or pick a strategy, backtest it, get a daily buy list, intraday alerts and position tracking, then compare live trades with the backtest. One app instead of a stack of subscriptions.">
 <meta property="og:image" content="https://tiltkiller.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@tiltkillerapp">
-<meta name="twitter:title" content="TiltKiller · Stock Strategy Backtester &amp; Rules-Based Alerts"><meta name="twitter:description" content="stratBacktest (in beta) lets you build and backtest your own stock trading strategies on three years of data and test progressive exposure. stratAlerts, Discord trade alerts, is coming soon."><meta name="twitter:image" content="https://tiltkiller.com/img/og.jpg"><meta name="twitter:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
+<meta name="twitter:title" content="TiltKiller · No setup, no trade. One app for your whole trading process."><meta name="twitter:description" content="Build or pick a strategy, backtest it, get a daily buy list, intraday alerts and position tracking, then compare live trades with the backtest. One app instead of a stack of subscriptions."><meta name="twitter:image" content="https://tiltkiller.com/img/og.jpg"><meta name="twitter:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#07090d">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tiltkiller.com/#org","name":"TiltKiller","legalName":"Innovative Objects LLC","url":"https://tiltkiller.com/","logo":"https://tiltkiller.com/img/ragnar-512.jpg","description":"TiltKiller is a family of trading products: stratBacktest, a stock strategy backtester in beta, and stratAlerts, rules-based trade alerts in Discord, coming soon.","sameAs":["https://x.com/tiltkillerapp"],"founder":{"@type":"Person","name":"ioTrader","sameAs":["https://x.com/ioTrader"]}},{"@type":"WebSite","@id":"https://tiltkiller.com/#website","url":"https://tiltkiller.com/","name":"TiltKiller","publisher":{"@id":"https://tiltkiller.com/#org"},"inLanguage":"en"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tiltkiller.com/#org","name":"TiltKiller","legalName":"Innovative Objects LLC","url":"https://tiltkiller.com/","logo":"https://tiltkiller.com/img/ragnar-512.jpg","description":"TiltKiller is one end-to-end trading workflow: build or pick a strategy, backtest it, get a daily buy list, intraday alerts and position tracking, and compare live trades with the backtest.","sameAs":["https://x.com/tiltkillerapp"],"founder":{"@type":"Person","name":"ioTrader","sameAs":["https://x.com/ioTrader"]}},{"@type":"WebSite","@id":"https://tiltkiller.com/#website","url":"https://tiltkiller.com/","name":"TiltKiller","publisher":{"@id":"https://tiltkiller.com/#org"},"inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://tiltkiller.com/#app","name":"TiltKiller","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://backtest.tiltkiller.com","description":"One trading workflow, in beta: build or pick a strategy of setups and rules, backtest it, get a daily buy list of stocks that qualify, intraday alerts with entry and stop, position tracking, market filters, and live-versus-backtest metrics with suggestions.","featureList":["Build your own strategy or pick a ready-made one","Backtest on three years of daily and 15-minute data","Daily buy list of stocks that qualify for each setup","Intraday buy and sell alerts with entry and stop","Market filters that stop new trades in bad environments","Position tracking","Live trades compared with the backtest, with suggestions","Discord room with only the buy list and alerts"],"image":"https://tiltkiller.com/img/og.jpg","publisher":{"@id":"https://tiltkiller.com/#org"}}]}</script>
 <style>
-:root{--bg:#07090d;--card:#0f141c;--text:#e6e9ef;--muted:#8b93a7;--blue:#38bdf8;--green:#22c55e;--red:#f43f5e}
+:root{--bg:#07090d;--card:#0f141c;--text:#e6e9ef;--muted:#8b93a7;--blue:#38bdf8;--green:#22c55e;--red:#f43f5e;--line:#1b2330}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:var(--blue)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 nav{display:flex;align-items:center;gap:10px;padding:18px 0;font-weight:700;font-size:20px;flex-wrap:wrap}nav img{width:40px;height:40px;border-radius:50%}
-.hero{position:relative;padding:70px 0 90px;text-align:center;overflow:hidden}
+nav .home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+nav .links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.navlink{font-size:14px;font-weight:600;color:#e6e9ef;text-decoration:none;padding:8px 16px;border:1px solid rgba(56,189,248,.45);border-radius:999px;transition:all .2s}.navlink:hover,.navlink.on{background:rgba(56,189,248,.12);border-color:#38bdf8;color:#38bdf8}
+.hero{position:relative;padding:60px 0 70px;text-align:center;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background:url(img/hero-bg.jpg) center/cover;opacity:.07}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--bg))}
-.hero>*{position:relative;z-index:1}.hero .logo{width:150px;height:150px;border-radius:50%;box-shadow:0 0 0 3px var(--blue),0 0 60px #38bdf855}
-h1{font-size:clamp(34px,6vw,60px);line-height:1.1;margin:28px 0 16px}h1 span{color:var(--blue)}
-.sub{max-width:680px;margin:0 auto 28px;color:var(--muted);font-size:18px}
+.hero>*{position:relative;z-index:1}.hero .logo{width:140px;height:140px;border-radius:50%;box-shadow:0 0 0 3px var(--blue),0 0 60px #38bdf855}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.08);padding:7px 14px;border-radius:999px;margin:18px 0 0}
+h1{font-size:clamp(36px,6.4vw,64px);line-height:1.05;margin:22px 0 16px}h1 span{color:var(--blue)}
+.sub{max-width:700px;margin:0 auto 28px;color:var(--muted);font-size:18.5px}.sub strong{color:var(--text)}
 .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 auto 14px}
+.btn{display:inline-block;padding:14px 22px;border-radius:10px;background:var(--blue);color:#05121c;font-weight:700;font-size:16px;text-decoration:none}.btn:hover{background:#7dd3fc}
 .ghost-btn{display:inline-block;padding:14px 22px;border-radius:10px;border:1px solid rgba(56,189,248,.45);color:var(--text);font-weight:600;font-size:16px;text-decoration:none;background:transparent}
 .ghost-btn:hover{background:rgba(56,189,248,.1);border-color:#38bdf8;color:#38bdf8}
 .note{color:var(--muted);font-size:14px;margin-top:12px}
+section{padding:56px 0}h2{font-size:clamp(26px,3.6vw,34px);line-height:1.2;text-align:center;margin:0 0 14px}
+.eyebrow{display:block;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.lead{max-width:700px;margin:0 auto 30px;text-align:center;color:var(--muted);font-size:17px}.lead strong{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
 .soon{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:10px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.08);color:var(--text);font-weight:650;font-size:15px;line-height:1.35}
-.soon strong{color:var(--blue);font-weight:750}
-.soon .discord-mark{width:1.15em;height:1.15em;flex:none;display:block}
-.cta .soon{margin-top:6px}
-section{padding:60px 0}h2{font-size:30px;text-align:center;margin:0 0 16px}
-.lead{max-width:680px;margin:0 auto 28px;text-align:center;color:var(--muted);font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid #1b2330;border-radius:14px;padding:24px}.card b{color:var(--blue);font-size:28px;display:block;margin-bottom:6px}
-.card strong{display:block;margin-bottom:6px}
-.rules{list-style:none;padding:0;max-width:560px;margin:0 auto}.rules li{background:var(--card);border-left:3px solid var(--green);border-radius:8px;padding:14px 18px;margin:10px 0}
-.ragnar{display:flex;gap:28px;align-items:center;max-width:760px;margin:0 auto}.ragnar img{width:160px;height:160px;border-radius:50%;flex:none}
-.cta{text-align:center;background:var(--card);border-radius:18px;padding:28px 32px}
-.cta h2{text-align:center;margin:0 0 14px}
-.cta p{color:var(--muted);max-width:560px;margin:0 auto 22px}
-footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid #1b2330;margin-top:60px}footer .disc{max-width:760px}
-@media(max-width:640px){.ragnar{flex-direction:column;text-align:center}.cta{padding:24px 20px}}
-nav .home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
-nav .links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.navlink{font-size:14px;font-weight:600;color:#e6e9ef;text-decoration:none;padding:8px 16px;border:1px solid rgba(56,189,248,.45);border-radius:999px;transition:all .2s}.navlink:hover,.navlink.on{background:rgba(56,189,248,.12);border-color:#38bdf8;color:#38bdf8}.pname{color:var(--text)}.pname>span{color:var(--blue)}.navlink .pname,.navlink:hover .pname,.navlink.on .pname,.product-head a .pname,.product-head a:hover .pname{color:var(--text)}.navlink .pname>span,.navlink:hover .pname>span,.navlink.on .pname>span,.product-head a .pname>span,.product-head a:hover .pname>span{color:var(--blue)}.credit-note .pname>span{color:var(--blue)}
-.product-head a{color:inherit;text-decoration:none}.product-head a:hover{color:var(--blue)}
-.products .strategy-name a{color:inherit;text-decoration:none}.products .strategy-name a:hover{color:var(--blue)}
-footer .foot-links{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 12px}
-footer .foot-links a{color:var(--muted);text-decoration:none;font-weight:600}
-footer .foot-links a:hover{color:var(--blue)}
-@media(max-width:560px){nav .links{width:100%;margin-left:0;gap:6px}.navlink{padding:7px 12px;font-size:13px}.tab{padding:7px 10px;font-size:12.5px}}
+.soon strong{color:var(--blue);font-weight:750}.discord-mark{width:1.15em;height:1.15em;flex:none;display:block}
+/* pain vs. fix */
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:0 auto}
+.versus .card h3{display:flex;align-items:center;gap:8px}
+.versus ul{list-style:none;padding:0;margin:12px 0 0}.versus li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative;color:var(--muted);font-size:15.5px}
+.versus li:first-child{border-top:0}
+.versus .before li:before{content:"✕";position:absolute;left:2px;color:var(--red);font-weight:700}
+.versus .after{border-color:rgba(56,189,248,.45)}.versus .after li{color:var(--text)}
+.versus .after li:before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:700}
+/* workflow */
+.flow{list-style:none;padding:0;margin:0 auto;max-width:860px;counter-reset:step}
+.flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px 20px 78px;margin:0 0 14px}
+.flow li:before{counter-increment:step;content:counter(step);position:absolute;left:22px;top:20px;width:38px;height:38px;border-radius:50%;background:rgba(56,189,248,.12);color:var(--blue);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px}
+.flow h3{margin:0 0 4px;font-size:19px}.flow p{margin:0;color:var(--muted);font-size:15.5px}
+.flow .fine{display:block;margin-top:8px;font-size:13px;color:var(--muted);opacity:.9}
+/* guardrails */
+.rails{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:900px;margin:0 auto}
+.rails .card{border-left:3px solid var(--green)}
+.motto{display:block;text-align:center;font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.01em;margin:0 0 8px}.motto span{color:var(--blue)}
+/* two ways */
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:0 auto}
+.ways .card .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.ways ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px}.ways li{margin:4px 0}
+/* strategy */
+.strategy{max-width:860px;margin:0 auto}
+.rules{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:0 0 18px}
+.rules li{background:var(--card);border-left:3px solid var(--blue);border-radius:8px;padding:12px 16px;font-size:15.5px}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--muted);font-size:15px}
+.sim strong{color:var(--text)}
+.btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .rulesbtn{display:inline-block;font-weight:600;color:#38bdf8;text-decoration:none;padding:10px 20px;border:1px solid rgba(56,189,248,.4);border-radius:10px;background:#0f141c;transition:all .2s}.rulesbtn:hover{background:rgba(56,189,248,.1);border-color:#38bdf8}
-.alerts{text-align:center}.alerts .steps{list-style:none;padding:0;max-width:640px;margin:0 auto;text-align:left}
-.alerts .steps li{background:var(--card);border:1px solid #1b2330;border-radius:12px;padding:16px 18px;margin:12px 0;display:flex;gap:14px;align-items:flex-start}
-.alerts .steps .n{flex:none;width:32px;height:32px;border-radius:50%;background:rgba(56,189,248,.12);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
-.no-emo{text-align:center;padding-top:28px}.no-emo .pill-theme{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.08);padding:6px 12px;border-radius:999px;margin-bottom:14px}
-.no-emo .pill-theme.case-keep{text-transform:none;letter-spacing:.03em}
-.no-emo h2{margin-bottom:12px}.no-emo .lead{margin-bottom:22px}
-.no-emo .checklist{list-style:none;padding:0;max-width:640px;margin:0 auto;text-align:left}
-.no-emo .checklist li{background:var(--card);border:1px solid #1b2330;border-left:3px solid var(--blue);border-radius:10px;padding:12px 16px;margin:8px 0;font-size:15.5px}
-.about-creator{max-width:720px;margin:0 auto;background:var(--card);border:1px solid #1b2330;border-radius:16px;padding:28px 24px;text-align:left}
-.about-creator h2{text-align:left;margin:0 0 12px;font-size:26px}.about-creator p{margin:0 0 12px;color:var(--muted);font-size:16.5px;line-height:1.55}.about-creator p:last-child{margin-bottom:0}.about-creator strong{color:var(--text)}
-.value-line{max-width:680px;margin:0 auto 0;text-align:center;color:var(--muted);font-size:17px;line-height:1.55}.value-line strong{color:var(--text);font-weight:600}
-.hero-kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.08);padding:7px 14px;border-radius:999px;margin:18px 0 0}
-.products .card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
-.products .card .status{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid #1b2330;background:rgba(15,20,28,.8);padding:5px 10px;border-radius:999px}
-.products .card .status.soonish{color:var(--blue);border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.08)}
-.products-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}.products-layout>.card{display:flex;flex-direction:column}.product-backtester .card-ctas{margin-top:auto;padding-top:16px}
-.how-built{padding:16px 16px 14px;border:1px solid #1b2330;border-radius:14px;background:linear-gradient(135deg,rgba(15,20,28,.95),rgba(12,18,28,.9));text-align:left}
+.ragnar{display:flex;gap:28px;align-items:center;max-width:780px;margin:0 auto}.ragnar img{width:150px;height:150px;border-radius:50%;flex:none}.ragnar p{font-size:18px;margin:0}
+.about-creator{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 26px}
+.about-creator h2{text-align:left;margin:0 0 12px;font-size:26px}.about-creator p{margin:0 0 12px;color:var(--muted);font-size:16.5px;line-height:1.6}.about-creator p:last-child{margin-bottom:0}.about-creator strong{color:var(--text)}
+.about-creator blockquote{margin:16px 0;padding:12px 18px;border-left:3px solid var(--blue);background:rgba(56,189,248,.06);border-radius:0 10px 10px 0;color:var(--text);font-size:18px;font-weight:600}
+.how-built{max-width:760px;margin:18px auto 0;padding:16px 16px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(15,20,28,.95),rgba(12,18,28,.9));text-align:left}
 .how-built .hb-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .how-built h2{font-size:15px;margin:0;text-align:left;font-weight:700}
 .model-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--blue);border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.08);padding:4px 9px;border-radius:999px}
 .model-badge .anthropic-mark{height:0.9em;width:auto;flex:none;display:block;color:currentColor}
-.how-built p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
-.how-built p strong{color:var(--text);font-weight:600}
-.how-built .hb-cta{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--blue);text-decoration:none}
-.how-built .hb-cta:hover{text-decoration:underline}
-.product-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.product-head strong{margin:0}
-.product-head .status{margin-top:0}
-a.status{text-decoration:none}
-a.status:hover{border-color:var(--blue)}
-.products .strategy-name{margin-top:12px;margin-bottom:0;color:var(--text);font-weight:650;font-size:16px}
-.strategy-tagline{display:block;margin:4px 0 0;font-size:13px;font-weight:500;color:var(--muted);line-height:1.35}
-.hero .strategy-tagline{margin:6px 0 0}
-.products .strategy-name + .strategy-tagline{margin:4px 0 0}
-.products .how-alerts{margin-top:22px;padding-top:20px;border-top:1px solid #1b2330;display:flex;flex-direction:column;flex:1}
-.products .how-alerts h3{margin:0 0 6px;font-size:18px;font-weight:700;color:var(--text);text-align:left}
-.products .how-alerts .how-lead{margin:0 0 16px;color:var(--muted);font-size:14.5px;line-height:1.5}
-.products .how-steps{display:grid;gap:12px;flex:1;align-content:stretch;grid-auto-rows:1fr}
-.products .how-steps .card{padding:16px 18px;background:rgba(7,9,13,.35);display:flex;flex-direction:column;justify-content:center}
-.products .how-steps .card b{font-size:22px;margin-bottom:4px}
-.products .card p.guide-link{margin-top:12px;font-size:14px}
-@media(max-width:800px){.products-layout{grid-template-columns:1fr}}
+.how-built p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.how-built p strong{color:var(--text);font-weight:600}
+.how-built .hb-cta{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--blue);text-decoration:none}.how-built .hb-cta:hover{text-decoration:underline}
+.cta{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 32px;margin-top:20px}
+.cta h2{margin:0 0 12px}.cta p{color:var(--muted);max-width:600px;margin:0 auto 22px}
+.disclaimer{max-width:860px;margin:24px auto 0;font-size:13px;color:var(--muted);text-align:center}
+footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:60px}footer .disc{max-width:760px}
+footer .foot-links{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 12px}
+footer .foot-links a{color:var(--muted);text-decoration:none;font-weight:600}footer .foot-links a:hover{color:var(--blue)}
+@media(max-width:760px){.versus,.ways,.rails{grid-template-columns:1fr}.ragnar{flex-direction:column;text-align:center}.flow li{padding-left:22px;padding-top:70px}.cta{padding:26px 20px}}
+@media(max-width:560px){nav .links{width:100%;margin-left:0;gap:6px}.navlink{padding:7px 12px;font-size:13px}}
 </style></head><body>
-<div class="wrap"><nav><a class="home" href="/"><img src="img/ragnar-160.png" alt="">TiltKiller</a><div class="links"><a class="navlink" href="/stratbacktest/"><span class="pname">strat<span>Backtest</span></span></a><a class="navlink" href="/stratalerts/"><span class="pname">strat<span>Alerts</span></span></a></div></nav></div>
+<div class="wrap"><nav><a class="home" href="/"><img src="img/ragnar-160.png" alt="">TiltKiller</a><div class="links"><a class="navlink" href="/#how-it-works">How it works</a><a class="navlink" href="/rules/">Strategy</a><a class="navlink" href="/backtest/">Backtest results</a></div></nav></div>
 <!--
   OWNER EDIT — research credit (change text in #research-credit only).
   Quote Anthropic’s published model description (linked). Do not claim
@@ -112,100 +106,156 @@ a.status:hover{border-color:var(--blue)}
   data-model-quote-url="https://www.anthropic.com/claude/fable"></div>
 <header class="hero"><div class="wrap">
 <img class="logo" src="img/ragnar-160.png" alt="Ragnar, the TiltKiller Viking">
-<span class="hero-kicker">High Growth Leaders</span>
-<span class="strategy-tagline">Long trades in highly liquid growth stocks.</span>
-<h1>Trade the leaders. <span>Stop blowing up.</span></h1>
-<p class="sub">TiltKiller is a family of trading products. Strategies you test in <strong class="pname" style="color:var(--text)">strat<span>Backtest</span></strong> are what <strong class="pname" style="color:var(--text)">strat<span>Alerts</span></strong>, coming soon, will watch for you: buy and sell alerts in Discord for <strong style="color:var(--text)">High Growth Leaders</strong> — entry and stop in, sell when it’s time. You choose how much to risk. Same written rules, every time.</p>
+<br><span class="kicker">One app · One plan · Every trade</span>
+<h1>No setup. <span>No trade.</span></h1>
+<p class="sub">TiltKiller is your whole trading process in one app. Pick a strategy, see how it backtests, get the list of stocks that qualify, get alerted when it’s time, and track every position. <strong>No endless scanning. No wondering if there’s a setup. No watching every tick.</strong></p>
 <div class="cta-row">
-  <span class="soon" role="status"><svg class="discord-mark" viewBox="0 0 24 24" width="16" height="16" role="img" aria-label="Discord" xmlns="http://www.w3.org/2000/svg"><title>Discord</title><path fill="#5865F2" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><strong>Trade alerts in Discord — opening soon</strong></span>
-  <a class="ghost-btn" href="/backtest/">See the backtested results</a>
+  <a class="btn" href="https://backtest.tiltkiller.com">Open TiltKiller (in beta)</a>
+  <a class="ghost-btn" href="#how-it-works">See how it works</a>
 </div>
-<p class="note">Buy alert in. Sell alert out. Size it to your risk.</p>
+<p class="note">Closed beta, invite only. One subscription. No TradingView required.</p>
 </div></header>
 <main class="wrap">
-<section class="products" id="products">
-  <h2>Products</h2>
-  <p class="lead">Strategies you test in stratBacktest are what stratAlerts will watch for you. stratBacktest is <a href="https://backtest.tiltkiller.com">in beta</a>. stratAlerts is coming soon.</p>
-  <div class="products-layout">
-    <div class="card product-backtester">
-        <div class="product-head">
-          <strong><a href="/stratbacktest/"><span class="pname">strat<span>Backtest</span></span></a></strong>
-          <a class="status soonish" href="https://backtest.tiltkiller.com">In beta</a>
-        </div>
-        <p>Build a strategy and test it on three years of 15-minute data. Change one setting at a time, keep a history of versions, and see what it would have done to a simulated account.</p>
-        <div class="how-alerts" id="how-the-backtest-works">
-          <h3>How the backtest works</h3>
-          <p class="how-lead">You write the rules before the first trade. The result is a hypothetical backtest, not live trading.</p>
-          <div class="how-steps">
-            <div class="card"><b>1</b><strong>Pick a strategy.</strong> Write the rules, or start from one you have, and run them on three years of market data.</div>
-            <div class="card"><b>2</b><strong>Set your account size and risk.</strong> Choose how much to risk per trade, up to 0.5%. You can keep it fixed, or use progressive exposure so it steps up after recent winners.</div>
-            <div class="card"><b>3</b><strong>See the simulated results.</strong> Look at the hypothetical account month by month, and against the market, including the rough stretches. Then take the strategy to stratAlerts, coming soon.</div>
-          </div>
-        </div>
-        <div class="card-ctas">
-        <p class="guide-link"><a href="/backtesting-and-progressive-exposure/">New to this? Backtesting and progressive exposure, explained →</a></p>
-        <!-- impact-home:start -->
-        <p class="guide-link">Simulated: $100,000 grew to $266,272 (38.7% a year) in a cash-only stratBacktest run with progressive exposure, with a largest drop of −16.0% and 249 days below a previous peak. Hypothetical backtest, not live trading. <a href="/backtesting-and-progressive-exposure/#on-an-account">What it looks like on an account →</a></p>
-        <p class="guide-link">Comparing tools? <a href="/stratbacktest-vs-tradingview/">stratBacktest vs TradingView</a> · <a href="/trendspider-alternatives/">TrendSpider alternatives</a></p>
-        <!-- impact-home:end -->
-        </div>
-      </div>
-    <div class="card product-alerts">
-      <div class="product-head">
-        <strong><a href="/stratalerts/"><span class="pname">strat<span>Alerts</span></span></a></strong>
-        <span class="status soonish">Coming soon</span>
-      </div>
-      <p>Real-time buy and sell alerts in Discord, from a backtested strategy. Every buy comes with an entry and a stop, and you get a sell alert when it’s time to exit. No scanning or charting needed: just pick your risk and act on the alert.</p>
-      <p class="strategy-name"><a href="/rules/">High Growth Leaders</a></p>
-      <span class="strategy-tagline">Long trades in highly liquid growth stocks.</span>
-      <div class="how-alerts" id="how-it-works">
-        <h3 id="how-the-alerts-work">How the alerts work</h3>
-        <p class="how-lead">No guesswork. Buy alerts hit Discord in the first hour after the open — every 15-minute candle through 10:45 ET — with entry and stop. Sell alerts fire when it’s time. Size it to what you're willing to lose.</p>
-        <div class="how-steps">
-          <div class="card"><b>1</b><strong>Get the buy alert in Discord.</strong> You get the buy alert with entry and stop — the name, where to get in, and where the stop goes.</div>
-          <div class="card"><b>2</b><strong>Size it to your risk.</strong> You pick how much of your account you're willing to lose if the stop hits. The alert keeps that number clear.</div>
-          <div class="card"><b>3</b><strong>Get the sell alert when it’s time.</strong> Winners are held with a trailing stop, and you get an alert when it’s hit — so you know when to get out.</div>
-        </div>
-      </div>
+
+<section id="why">
+  <span class="eyebrow">Simplify your workflow</span>
+  <h2>Stop paying for distractions.</h2>
+  <p class="lead">Most traders juggle a scanner, a backtester, an alerts room and a charting subscription, then still sit glued to the screen wondering if anything is set up. TiltKiller replaces the stack with one workflow that tells you what qualifies, when to act, and how it’s going.</p>
+  <div class="versus">
+    <div class="card before">
+      <h3>The usual way</h3>
+      <ul>
+        <li>Three subscriptions plus a TradingView plan</li>
+        <li>Scanning for hours, not sure there’s a setup</li>
+        <li>Watching every tick so you don’t miss it</li>
+        <li>Complicated strategies that are hard to follow</li>
+        <li>Chat rooms full of noise, hype and hot tips</li>
+        <li>Impulse trades, revenge trades, FOMO</li>
+        <li>No idea if your results match the plan</li>
+      </ul>
     </div>
-    <aside class="how-built" id="how-built" aria-label="How this was built">
-        <div class="hb-top">
-          <h2>How this was built</h2>
-          <span class="model-badge" id="hb-badge"></span>
-        </div>
-        <p id="hb-copy"></p>
-        <a class="hb-cta" href="/how-we-built/">How High Growth Leaders was tested →</a>
-      </aside>
+    <div class="card after">
+      <h3>The TiltKiller way</h3>
+      <ul>
+        <li>One app, one subscription, start to finish</li>
+        <li>A buy list of stocks that qualify, ready before the open</li>
+        <li>An alert when it’s time — then get on with your day</li>
+        <li>Simple written rules you can actually follow</li>
+        <li>A Discord room with only the buy list and alerts</li>
+        <li>No setup, no trade — guardrails built in</li>
+        <li>Your live trades measured against the backtest</li>
+      </ul>
+    </div>
   </div>
 </section>
-<section class="no-emo">
-  <span class="pill-theme">Trade with NO emotions</span>
-  <h2>Rules in. Gut out.</h2>
-  <p class="lead">Every High Growth Leaders alert follows the same written rules. That keeps the plan steady when the market isn’t.</p>
-  <ul class="checklist">
-    <li>Alerts for the way in and the way out — buy and sell, same written rules</li>
-    <li>A set stop on every trade — risk decided before you click</li>
-    <li>Max 3 new trades a day — so you know your risk up front</li>
-    <li>No gut calls. No revenge trades. No FOMO.</li>
-  </ul>
-  <p class="value-line" style="margin-top:22px">For newer traders: keep it simple. Following a tested, rules-based system <strong>can save you years of trial and error</strong> learning how not to blow up an account — and how to get consistent. It doesn’t guarantee profits.</p>
+
+<section id="how-it-works">
+  <span class="eyebrow">How it works</span>
+  <h2>From strategy to closed trade, in one place.</h2>
+  <p class="lead">Every step feeds the next. The strategy you backtest is the same one that builds your buy list, sends your alerts and grades your trades.</p>
+  <ol class="flow">
+    <!-- SCREENSHOT SLOT: strategy builder -->
+    <li><h3>Build a strategy, or pick one</h3><p>A strategy is a set of setups and the rules around them: what to trade, when to enter, where the stop goes, when to sell, and how many trades a day. Build your own, or start from a ready-made strategy like <a href="/rules/">High Growth Leaders</a>.</p></li>
+    <!-- SCREENSHOT SLOT: backtest results -->
+    <li><h3>Backtest it</h3><p>Run it on three years of daily and 15-minute market data. See how it picks stocks, how often it trades, its win rate, its worst drawdowns and what a simulated account would have done — so you know what to expect before you risk a dollar.</p><span class="fine">Backtested results are hypothetical and simulated. They are not actual trading and do not guarantee future results.</span></li>
+    <!-- SCREENSHOT SLOT: buy list -->
+    <li><h3>Get the buy list</h3><p>Each day TiltKiller builds a watchlist of the stocks that qualify for each setup in your strategy. That’s the list. No endless scanning, no second-guessing whether there’s a setup.</p></li>
+    <!-- SCREENSHOT SLOT: alerts -->
+    <li><h3>Get alerted intraday</h3><p>When a name on the list triggers, you get the buy alert with the entry and the stop. Size it to the risk you chose. When it’s time to get out, you get the sell alert. You don’t have to watch every tick.</p></li>
+    <!-- SCREENSHOT SLOT: positions -->
+    <li><h3>Track your positions</h3><p>Open positions, stops and exits are tracked in one place, tied to the strategy and setup that opened them.</p></li>
+    <!-- SCREENSHOT SLOT: live vs backtest -->
+    <li><h3>Compare with the backtest, and improve</h3><p>Your real trades are measured against what the backtest expected: win rate, average win and loss, R, drawdown. If you’re drifting from the plan, you’ll see where, with suggestions on what to tighten up.</p></li>
+  </ol>
 </section>
-<section><h2>High Growth Leaders, in brief</h2><p class="lead" style="margin-bottom:18px">stratAlerts · High Growth Leaders. Rules, backtest results, and how it was tested.</p><ul class="rules"><li>Only leaders in the top sectors</li><li>The stop goes in right away</li><li>Size from your risk, not your gut</li><li>Hold the winners</li><li>No holding through earnings</li><li>No trading in the opening chaos</li></ul><p style="text-align:center;margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="rulesbtn" href="/rules/">Read the High Growth Leaders rules &rarr;</a><a class="rulesbtn" href="/backtest/">See the backtest &rarr;</a></p></section>
-<section><h2>Ragnar</h2><div class="ragnar"><img src="img/ragnar-512.jpg" alt="Ragnar"><p style="font-size:19px">Trading is hard. Ragnar goes into battle so you don’t have to. He watches the market by the High Growth Leaders rules — every 15-minute candle in the first hour after the open — and sends the buy alert when a setup is ready, then the sell alert when it’s time to get out. You don’t have to stare at every tick or invent a gut call. He doesn’t give a sh*t about your feelings. Neither does the market.</p></div></section>
-<section>
+
+<section id="guardrails">
+  <p class="motto">No setup. <span>No trade.</span></p>
+  <p class="lead">TiltKiller is built to stop tilt before it starts. The guardrails are part of the app, not a promise you make to yourself.</p>
+  <div class="rails">
+    <div class="card"><h3>No stock picking on a whim</h3><p>You can’t add a trade the strategy doesn’t allow. If there’s no setup, there’s no trade. Want to pick your own names? Write a strategy that allows it, and test it first.</p></div>
+    <div class="card"><h3>Market filters</h3><p>When the market environment is bad, the filters stop new buys. Sitting out is part of the plan.</p></div>
+    <div class="card"><h3>A stop on every trade</h3><p>Every buy comes with its stop. Risk is decided before you click, not after.</p></div>
+    <div class="card"><h3>Limits you set in advance</h3><p>Daily trade limits and risk per trade live in the strategy, so a bad morning can’t turn into a blown-up account.</p></div>
+  </div>
+</section>
+
+<section id="who">
+  <span class="eyebrow">For every trader</span>
+  <h2>Build your own edge, or just follow the plan.</h2>
+  <div class="ways">
+    <div class="card">
+      <span class="tag">Experienced traders</span>
+      <h3>Build and test your own strategies</h3>
+      <p>Turn the way you already trade into written rules, then prove it out.</p>
+      <ul>
+        <li>Combine setups, filters, entries, stops and exits</li>
+        <li>Change one thing at a time and compare versions</li>
+        <li>Your strategy drives your buy list and alerts</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Newer traders</span>
+      <h3>Get the list and the alerts</h3>
+      <p>Skip years of trial and error. Follow a tested, rules-based strategy.</p>
+      <ul>
+        <li>Pick a ready-made strategy</li>
+        <li>Get the buy list and the buy and sell alerts</li>
+        <li>Choose your risk per trade and follow the rules</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="discord" style="text-align:center">
+  <span class="eyebrow">Discord</span>
+  <h2>A Discord room with zero noise.</h2>
+  <p class="lead">The TiltKiller room posts two things: <strong>the buy list</strong> and <strong>the alerts</strong>. No chatter, no hype, no hot tips, no one talking you into a trade.</p>
+  <span class="soon" role="status"><svg class="discord-mark" viewBox="0 0 24 24" width="16" height="16" role="img" aria-label="Discord" xmlns="http://www.w3.org/2000/svg"><title>Discord</title><path fill="#5865F2" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><strong>Buy list and alerts in Discord — opening soon</strong></span>
+</section>
+
+<section id="strategy">
+  <span class="eyebrow">Starter strategy</span>
+  <h2>High Growth Leaders</h2>
+  <p class="lead">Long trades in highly liquid growth stocks. The strategy the author trades, and a ready-made starting point.</p>
+  <div class="strategy">
+    <ul class="rules"><li>Only leaders in the top sectors</li><li>The stop goes in right away</li><li>Size from your risk, not your gut</li><li>Hold the winners</li><li>No holding through earnings</li><li>No trading in the opening chaos</li></ul>
+    <!-- impact-home:start -->
+    <p class="sim"><strong>Simulated:</strong> $100,000 grew to $266,272 (38.7% a year) in a cash-only backtest with progressive exposure, with a largest drop of −16.0% and 249 days below a previous peak. Hypothetical backtest, not live trading; past and simulated results do not guarantee future results. <a href="/backtesting-and-progressive-exposure/#on-an-account">What it looks like on an account →</a></p>
+    <!-- impact-home:end -->
+    <div class="btn-row"><a class="rulesbtn" href="/rules/">Read the rules →</a><a class="rulesbtn" href="/backtest/">See the backtest →</a><a class="rulesbtn" href="/how-we-built/">How it was tested →</a></div>
+  </div>
+</section>
+
+<section id="time-back">
+  <span class="eyebrow">Get your time back</span>
+  <h2>Trade the plan, then go live your life.</h2>
+  <div class="ragnar"><img src="img/ragnar-512.jpg" alt="Ragnar"><p>Ragnar watches the market so you don’t have to. He builds the list, waits for the setup, sends the alert, and tells you when to get out. No staring at charts all day, no gut calls, no FOMO. He doesn’t give a sh*t about your feelings. Neither does the market.</p></div>
+</section>
+
+<section id="creator">
   <div class="about-creator">
-    <h2>About the creator</h2>
-    <p><strong><a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a></strong> (<a href="https://x.com/ioTrader" target="_blank" rel="noopener">@ioTrader on X</a>) is a Senior Staff Engineer at a financial technology company. He’s been in the software industry for 28 years, and trading for 18.</p>
-    <p>He built TiltKiller to automate his own process, so he doesn’t have to sit and watch every tick, and neither do you. It’s those 18 years of trading lessons turned into a family of trading products: clear alerts, written rules, and a stop on every trade — so you can stay disciplined when emotion wants to take over.</p>
+    <h2>Built by a trader, for his own trades</h2>
+    <blockquote>“I use this app to take my trades.”</blockquote>
+    <p><strong><a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a></strong> (<a href="https://x.com/ioTrader" target="_blank" rel="noopener">@ioTrader on X</a>) is a Senior Staff Engineer at a financial technology company, with 28 years in software and more than 15 years of trading.</p>
+    <p>It took those years — the scanners, the subscriptions, the complicated systems, the tilt — to get down to a simple process: a written strategy, a short list, an alert, a stop, and an honest look at the results. TiltKiller is that process, built into one app.</p>
   </div>
+  <aside class="how-built" id="how-built" aria-label="How this was built">
+    <div class="hb-top"><h2>How this was built</h2><span class="model-badge" id="hb-badge"></span></div>
+    <p id="hb-copy"></p>
+    <a class="hb-cta" href="/how-we-built/">How High Growth Leaders was tested →</a>
+  </aside>
 </section>
-<section class="cta"><h2>Stop trading on tilt.</h2>
-<p>High Growth Leaders alerts for the way in and the way out. Clear risk. A Viking who trades by the rules, not by gut.</p>
-<span class="soon" role="status"><svg class="discord-mark" viewBox="0 0 24 24" width="16" height="16" role="img" aria-label="Discord" xmlns="http://www.w3.org/2000/svg"><title>Discord</title><path fill="#5865F2" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><strong>Trade alerts in Discord — opening soon</strong></span>
+
+<section class="cta"><h2>Simplify your trading. Kill the tilt.</h2>
+<p>One strategy, one list, one alert at a time. No setup, no trade.</p>
+<div class="cta-row"><a class="btn" href="https://backtest.tiltkiller.com">Open TiltKiller (in beta)</a><a class="ghost-btn" href="/backtesting-and-progressive-exposure/">New to backtesting? Start here</a></div>
+<p class="note" style="margin-bottom:0">Closed beta, invite only.</p>
 </section>
+<p class="disclaimer">TiltKiller is for education and information only and is not investment advice. Trading involves risk of loss. Backtested and simulated results are hypothetical, have inherent limitations, and do not guarantee future results. Suggestions in the app are based on your own tracked trades and your strategy’s rules; they are not personalized financial advice.</p>
 </main>
-<footer><div class="wrap"><p class="foot-links"><a href="/stratbacktest/">stratBacktest</a><a href="/stratalerts/">stratAlerts</a><a href="/backtesting-and-progressive-exposure/">Backtesting guide</a><a href="/stratbacktest-vs-tradingview/">vs TradingView</a><a href="/trendspider-alternatives/">TrendSpider alternatives</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://x.com/tiltkillerapp" rel="noopener">@tiltkillerapp on X</a></p>
-<p>&copy; 2026 Innovative Objects LLC. TiltKiller is a family of trading products operated by Innovative Objects LLC.</p>
+<footer><div class="wrap"><p class="foot-links"><a href="/#how-it-works">How it works</a><a href="/rules/">High Growth Leaders</a><a href="/backtest/">Backtest results</a><a href="/backtesting-and-progressive-exposure/">Backtesting guide</a><a href="/stratbacktest-vs-tradingview/">vs TradingView</a><a href="/trendspider-alternatives/">TrendSpider alternatives</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://x.com/tiltkillerapp" rel="noopener">@tiltkillerapp on X</a></p>
+<p>&copy; 2026 Innovative Objects LLC. TiltKiller is operated by Innovative Objects LLC.</p>
 <p class="disc">Legal stuff, translated from Old Norse: Ragnar is not a financial advisor. His only certification is in pillaging. He has lost three longships on margin, which is exactly why he built this. TiltKiller is an educational tool and does not provide financial advice. Trading involves risk of loss. No alert, rule, or deeply disappointed Viking can guarantee profits.</p></div></footer>
 <script>
 (function () {
@@ -224,9 +274,9 @@ a.status:hover{border-color:var(--blue)}
   if (badge) badge.innerHTML = anthropicMark + modelName;
   if (copy) {
     copy.innerHTML =
-      '<strong class="pname">strat<span>Backtest</span></strong> was built with <strong>' + modelLabel + '</strong>, which Anthropic calls ' +
+      'TiltKiller was built with <strong>' + modelLabel + '</strong>, which Anthropic calls ' +
       '<a href="' + modelQuoteUrl + '" target="_blank" rel="noopener">&ldquo;' + modelQuote + '&rdquo;</a>. ' +
-      'High Growth Leaders was tested in stratBacktest across three years of market data, one change at a time.';
+      'High Growth Leaders was tested in TiltKiller across three years of market data, one change at a time.';
   }
 })();
 </script>
