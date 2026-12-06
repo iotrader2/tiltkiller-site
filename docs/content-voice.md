@@ -14,6 +14,8 @@ Describe pure systematic fairly (testable, repeatable, easy to make too rigid, e
 
 A second point belongs in the same argument, and it should be prominent, not a passing line. The best discretionary traders already run very strict rules they rarely break, covering what they buy, entries, risk, and exits. That is a systematic process even when it lives in their head. Most newer traders don’t have rules like that, so for them “discretionary” means improvising, which is tilt and bad decisions. The bridge to the product: write the rules down, starting with sizing, risk, and exits, and let TiltKiller hold the trader to them while they build judgment for the discretionary part (the setup, the group, the market). Don’t name traders or attribute quotes unless that article’s source list already cites them.
 
+Revenge trading belongs in that same argument. After a loss, unruled discretion turns into bigger size, forced trades, and abandoned stops, trying to get back to even before the close. The market doesn’t know what was lost that morning. A written rule stops the spiral: a daily loss limit, stepping size down after losses, or being done for the day. That rule is part of the half TiltKiller holds. Don’t invent the limit’s size. The published High Growth Leaders version is a stop for the day after several losing trades, plus a cap of 3 new trades, not a dollar figure made up for the article.
+
 ## What the site already says
 
 Match these. Don’t contradict them, and don’t “fix” older pages in passing.
