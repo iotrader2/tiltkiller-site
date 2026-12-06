@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>stratBacktest vs TradingView Strategy Tester · TiltKiller</title>
-<meta name="description" content="A November 2026 comparison of TiltKiller&#x27;s stratBacktest and TradingView&#x27;s Strategy Tester (Pine Script): what each is for, a side-by-side table, and who should use which.">
+<title>TiltKiller vs TradingView Strategy Tester · TiltKiller</title>
+<meta name="description" content="A November 2026 comparison of TiltKiller and TradingView&#x27;s Strategy Tester (Pine Script): what each is for, a side-by-side table, and who should use which.">
 <link rel="canonical" href="https://tiltkiller.com/stratbacktest-vs-tradingview/">
 <meta property="og:site_name" content="TiltKiller"><meta property="og:locale" content="en_US">
 <meta property="og:type" content="article"><meta property="og:url" content="https://tiltkiller.com/stratbacktest-vs-tradingview/">
-<meta property="og:title" content="stratBacktest vs TradingView Strategy Tester · TiltKiller"><meta property="og:description" content="A November 2026 comparison of TiltKiller&#x27;s stratBacktest and TradingView&#x27;s Strategy Tester (Pine Script): what each is for, a side-by-side table, and who should use which.">
+<meta property="og:title" content="TiltKiller vs TradingView Strategy Tester · TiltKiller"><meta property="og:description" content="A November 2026 comparison of TiltKiller and TradingView&#x27;s Strategy Tester (Pine Script): what each is for, a side-by-side table, and who should use which.">
 <meta property="og:image" content="https://tiltkiller.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@tiltkillerapp">
-<meta name="twitter:title" content="stratBacktest vs TradingView Strategy Tester · TiltKiller"><meta name="twitter:description" content="A November 2026 comparison of TiltKiller&#x27;s stratBacktest and TradingView&#x27;s Strategy Tester (Pine Script): what each is for, a side-by-side table, and who should use which."><meta name="twitter:image" content="https://tiltkiller.com/img/og.jpg"><meta name="twitter:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
+<meta name="twitter:title" content="TiltKiller vs TradingView Strategy Tester · TiltKiller"><meta name="twitter:description" content="A November 2026 comparison of TiltKiller and TradingView&#x27;s Strategy Tester (Pine Script): what each is for, a side-by-side table, and who should use which."><meta name="twitter:image" content="https://tiltkiller.com/img/og.jpg"><meta name="twitter:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#07090d">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"stratBacktest vs TradingView's Strategy Tester","description":"A November 2026 comparison of TiltKiller's stratBacktest and TradingView's Strategy Tester (Strategy Report), which uses Pine Script: what each is for, a side-by-side table, and who should use which.","inLanguage":"en","datePublished":"2026-11-26","dateModified":"2026-11-26","mainEntityOfPage":"https://tiltkiller.com/stratbacktest-vs-tradingview/","image":"https://tiltkiller.com/img/og.jpg","author":{"@type":"Organization","name":"TiltKiller","url":"https://tiltkiller.com/"},"publisher":{"@type":"Organization","name":"TiltKiller","url":"https://tiltkiller.com/","logo":{"@type":"ImageObject","url":"https://tiltkiller.com/img/ragnar-512.jpg"}}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I have to write Pine Script to backtest on TradingView?","acceptedAnswer":{"@type":"Answer","text":"No. TradingView lets you add built-in strategies and community strategies to a chart without writing code. To test your own custom rules, you write them in Pine Script, TradingView’s programming language."}},{"@type":"Question","name":"Does stratBacktest replace TradingView?","acceptedAnswer":{"@type":"Answer","text":"No. TradingView is a full charting platform. stratBacktest is a stock-strategy backtester. Many traders will keep using TradingView for charts and use stratBacktest when they want to test a stock strategy across many names without writing code."}},{"@type":"Question","name":"Can I test a whole list of stocks at once?","acceptedAnswer":{"@type":"Answer","text":"TradingView’s Strategy Report tests the strategy on the symbol on the chart, one strategy at a time. stratBacktest runs the same written rules across a universe: every liquid US stock and ETF that meets your filters, or TiltKiller’s 662 theme stocks."}},{"@type":"Question","name":"Can I test progressive exposure in stratBacktest?","acceptedAnswer":{"@type":"Answer","text":"Yes. In Account Performance you can use a fixed risk per trade or a progressive one: a lowest risk, a highest risk, and how many recent trades it looks at. Risk examples in TiltKiller materials top out at 0.5% per trade. Progressive exposure is closely associated with trader Mark Minervini; TiltKiller is not affiliated with him."}},{"@type":"Question","name":"Is stratBacktest free?","acceptedAnswer":{"@type":"Answer","text":"stratBacktest is in beta and invite-only. It is not offered as a free public tool. TradingView’s Basic plan includes basic strategy backtesting; deeper history and finer bar detail are on higher paid plans."}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TiltKiller","item":"https://tiltkiller.com/"},{"@type":"ListItem","position":2,"name":"stratBacktest vs TradingView","item":"https://tiltkiller.com/stratbacktest-vs-tradingview/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TiltKiller vs TradingView's Strategy Tester","description":"A November 2026 comparison of TiltKiller and TradingView's Strategy Tester (Strategy Report), which uses Pine Script: what each is for, a side-by-side table, and who should use which.","inLanguage":"en","datePublished":"2026-11-26","dateModified":"2026-11-26","mainEntityOfPage":"https://tiltkiller.com/stratbacktest-vs-tradingview/","image":"https://tiltkiller.com/img/og.jpg","author":{"@type":"Organization","name":"TiltKiller","url":"https://tiltkiller.com/"},"publisher":{"@type":"Organization","name":"TiltKiller","url":"https://tiltkiller.com/","logo":{"@type":"ImageObject","url":"https://tiltkiller.com/img/ragnar-512.jpg"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I have to write Pine Script to backtest on TradingView?","acceptedAnswer":{"@type":"Answer","text":"No. TradingView lets you add built-in strategies and community strategies to a chart without writing code. To test your own custom rules, you write them in Pine Script, TradingView’s programming language."}},{"@type":"Question","name":"Does TiltKiller replace TradingView?","acceptedAnswer":{"@type":"Answer","text":"For many swing traders it can replace TradingView in the day-to-day workflow: the strategy, the backtest, the buy list, the alerts and the positions are all in TiltKiller, so you don’t need a separate charting subscription to follow the plan. It is not a full charting platform; if you want TradingView’s charts and markets for research, keep it."}},{"@type":"Question","name":"Can I test a whole list of stocks at once?","acceptedAnswer":{"@type":"Answer","text":"TradingView’s Strategy Report tests the strategy on the symbol on the chart, one strategy at a time. TiltKiller runs the same written rules across a universe: every liquid US stock and ETF that meets your filters, or TiltKiller’s 662 theme stocks."}},{"@type":"Question","name":"Can I test progressive exposure in TiltKiller?","acceptedAnswer":{"@type":"Answer","text":"Yes. In Account Performance you can use a fixed risk per trade or a progressive one: a lowest risk, a highest risk, and how many recent trades it looks at. Risk examples in TiltKiller materials top out at 0.5% per trade. Progressive exposure is closely associated with trader Mark Minervini; TiltKiller is not affiliated with him."}},{"@type":"Question","name":"Is TiltKiller free?","acceptedAnswer":{"@type":"Answer","text":"TiltKiller is in beta and invite-only. It is not offered as a free public tool. TradingView’s Basic plan includes basic strategy backtesting; deeper history and finer bar detail are on higher paid plans."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TiltKiller","item":"https://tiltkiller.com/"},{"@type":"ListItem","position":2,"name":"TiltKiller vs TradingView","item":"https://tiltkiller.com/stratbacktest-vs-tradingview/"}]}</script>
 <style>
 :root{--bg:#07090d;--card:#0f141c;--text:#e6e9ef;--muted:#8b93a7;--blue:#38bdf8;--line:#1b2330}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -112,17 +112,14 @@ article .impact-short h2{font-size:24px;margin-top:40px}
 <div class="wrap">
 <nav>
   <a class="home" href="/"><img src="/img/ragnar-160.png" alt="">TiltKiller</a>
-  <div class="links">
-    <a class="navlink" href="/stratbacktest/"><span class="pname">strat<span>Backtest</span></span></a>
-    <a class="navlink" href="/stratalerts/"><span class="pname">strat<span>Alerts</span></span></a>
-  </div>
+  <div class="links"><a class="navlink" href="/#how-it-works">How it works</a><a class="navlink" href="/rules/">Strategy</a><a class="navlink" href="/backtest/">Backtest results</a></div>
 </nav>
 </div>
 
 <header class="hero"><div class="wrap">
-  <p class="crumb"><a href="/">TiltKiller</a><span class="sep">›</span><a href="/stratbacktest/">stratBacktest</a><span class="sep">›</span><span>vs TradingView</span></p>
-  <h1>stratBacktest vs TradingView’s Strategy Tester</h1>
-  <p class="sub">Two ways to backtest a trading strategy: TradingView’s chart-native Strategy Report, which uses Pine Script, and TiltKiller’s stratBacktest, a no-code backtester for stock strategies, now in beta.</p>
+  <p class="crumb"><a href="/">TiltKiller</a><span class="sep">›</span><span>vs TradingView</span></p>
+  <h1>TiltKiller vs TradingView’s Strategy Tester</h1>
+  <p class="sub">Two ways to backtest a trading strategy: TradingView’s chart-native Strategy Report, which uses Pine Script, and TiltKiller, a no-code trading workflow for stock strategies — backtest, buy list, alerts and positions — now in beta.</p>
 </div></header>
 
 <main class="wrap"><article>
@@ -130,19 +127,19 @@ article .impact-short h2{font-size:24px;margin-top:40px}
 
 <div class="quick">
   <div class="box"><b>TradingView Strategy Tester</b><span>A strategy report on the chart. You add a Pine Script strategy, or a built-in or community one, and TradingView shows how it would have done on that symbol.</span></div>
-  <div class="box"><b>stratBacktest</b><span>A stock-strategy backtester. You build the rules in seven steps, with no code, and run them across a universe of US stocks and ETFs on three years of daily and 15-minute data.</span></div>
+  <div class="box"><b>TiltKiller</b><span>One trading workflow for stocks. You build the rules in seven steps, with no code, backtest them across a universe of US stocks and ETFs on three years of daily and 15-minute data, then get a daily buy list, intraday alerts and position tracking from the same rules.</span></div>
 </div>
 
-<p>These tools overlap, but they are not the same kind of product. TradingView is a full charting platform used for many markets. Its strategy tool — now labeled the Strategy Report, and still widely called the Strategy Tester — runs on the symbol on your chart. stratBacktest is narrower: it is for writing and testing a stock strategy, including how it would have behaved across many names, and how it would have sized an account.</p>
+<p>These tools overlap, but they are not the same kind of product. TradingView is a full charting platform used for many markets. Its strategy tool — now labeled the Strategy Report, and still widely called the Strategy Tester — runs on the symbol on your chart. TiltKiller is narrower: it is for writing and testing a stock strategy, including how it would have behaved across many names and how it would have sized an account, and then trading it: a daily buy list, intraday alerts and position tracking from the same rules.</p>
 <p>TiltKiller is not affiliated with, endorsed by, or sponsored by TradingView. TradingView and Pine Script are trademarks of their owner.</p>
 
 <h2 id="comparison">A quick comparison</h2>
 <div class="table-wrap">
 <table class="compare">
-<caption>Feature snapshot, November 2026, from TradingView’s help and Pine Script documentation and from what stratBacktest actually does today.</caption>
-<thead><tr><th> </th><th>TradingView Strategy Tester</th><th>stratBacktest</th></tr></thead>
+<caption>Feature snapshot, November 2026, from TradingView’s help and Pine Script documentation and from what TiltKiller actually does today.</caption>
+<thead><tr><th> </th><th>TradingView Strategy Tester</th><th>TiltKiller</th></tr></thead>
 <tbody>
-<tr><td>What it is</td><td>A strategy report inside TradingView’s charts</td><td>A focused stock-strategy backtester from TiltKiller</td></tr>
+<tr><td>What it is</td><td>A strategy report inside TradingView’s charts</td><td>One trading workflow from TiltKiller: strategy, backtest, daily buy list, intraday alerts and position tracking</td></tr>
 <tr><td>How you build rules</td><td>Write Pine Script, or add a built-in or community strategy</td><td>A seven-step form. No code.</td></tr>
 <tr><td>Markets</td><td>The symbol on the chart. TradingView charts cover stocks, funds, crypto, forex, futures and more.</td><td>US stocks and ETFs</td></tr>
 <tr><td>How many names at once</td><td>One symbol per chart; one strategy on the report at a time</td><td>A universe: liquid US stocks and ETFs that meet your filters, or TiltKiller’s 662 theme stocks</td></tr>
@@ -162,17 +159,17 @@ article .impact-short h2{font-size:24px;margin-top:40px}
 <p>Two other strengths matter if your testing needs more than a few years of daily bars. <strong>Deep Backtesting</strong>, on Premium and Ultimate plans, runs the strategy on all available history for the symbol, not only the bars loaded on the chart, with a cap of two million bars and one million trades. <strong>High detalization</strong> of historical bars, also on those plans, uses finer intra-bar data for fills. And because the report keeps updating as new bars arrive, you can forward-test the same rules in something closer to real time.</p>
 <p>The usual limits of a backtest still apply, on TradingView or anywhere else. Past results do not guarantee future ones. TradingView itself warns that tests on non-standard chart types can use synthetic prices and look better than real trading would have.</p>
 
-<h2 id="stratbacktest">What stratBacktest is good at</h2>
-<p><a href="/stratbacktest/">stratBacktest</a> is built for a narrower job: a written stock strategy, tested the same way across many names. You set the universe, a market filter, setups, entry, stop, exits, and limits and size. Then you backtest on three years of daily and 15-minute data.</p>
+<h2 id="stratbacktest">What TiltKiller is good at</h2>
+<p><a href="/#how-it-works">TiltKiller</a> is built for a narrower job: a written stock strategy, tested the same way across many names. You set the universe, a market filter, setups, entry, stop, exits, and limits and size. Then you backtest on three years of daily and 15-minute data.</p>
 <p>The differences that matter in practice:</p>
 <ul>
 <li><strong>No code.</strong> The rules live in a seven-step form, not a script.</li>
 <li><strong>A universe, not one symbol.</strong> You can test liquid US stocks and ETFs, or TiltKiller’s 662 theme stocks, with filters such as a minimum price and a minimum dollar volume.</li>
 <li><strong>Change one thing at a time.</strong> You can run several values of one setting, see total R and drawdown for each, and keep the winner.</li>
 <li><strong>Every trade on a chart.</strong> A searchable trade table, with the entry, exit and stop drawn on each chart. You can flag good and bad trades and get suggested rule changes, with the R each change would have made.</li>
-<li><strong>The account, not only the trades.</strong> An equity curve at your account size and risk per trade, including a cash-only (no margin) view. You can also test <a href="/backtesting-and-progressive-exposure/">progressive exposure</a>: a lowest risk, a highest risk, and a recent-trade window, so risk steps up as recent results improve and back down as they worsen. Risk examples in TiltKiller materials top out at 0.5% per trade. The idea is closely associated with trader Mark Minervini, and stratBacktest’s version is modeled on his approach. TiltKiller isn’t affiliated with him.</li>
+<li><strong>The account, not only the trades.</strong> An equity curve at your account size and risk per trade, including a cash-only (no margin) view. You can also test <a href="/backtesting-and-progressive-exposure/">progressive exposure</a>: a lowest risk, a highest risk, and a recent-trade window, so risk steps up as recent results improve and back down as they worsen. Risk examples in TiltKiller materials top out at 0.5% per trade. The idea is closely associated with trader Mark Minervini, and TiltKiller’s version is modeled on his approach. TiltKiller isn’t affiliated with him.</li>
 </ul>
-<p>What it does not try to be: a charting platform, a multi-market terminal, or a replacement for TradingView. It has about three years of history, not a symbol’s full lifetime. It is in beta and invite-only. It does not forward-test on a live chart.</p>
+<p>What it does not try to be: a charting platform, a multi-market terminal, or a replacement for TradingView. It has about three years of history, not a symbol’s full lifetime. It is in beta and invite-only. It does not forward-test on a live chart, but it does track your live trades against what the backtest expected.</p>
 
 <h2 id="who">Who should use which</h2>
 <h3>TradingView is the better fit if you</h3>
@@ -183,14 +180,14 @@ article .impact-short h2{font-size:24px;margin-top:40px}
 <li>Want the report to keep updating as new bars arrive, or need Deep Backtesting and finer intra-bar fills.</li>
 <li>Care most about how a strategy behaved on one symbol over a long history.</li>
 </ul>
-<h3>stratBacktest is the better fit if you</h3>
+<h3>TiltKiller is the better fit if you</h3>
 <ul>
 <li>Want to test a stock strategy without writing code.</li>
 <li>Want the same rules run across many US stocks, not only the name on a chart.</li>
 <li>Want to compare one setting at a time in R, and walk every trade on a marked-up chart.</li>
 <li>Want to see the account impact, including progressive exposure, at a risk per trade you choose.</li>
 </ul>
-<p>Plenty of people will use both: TradingView for charts and single-symbol work, stratBacktest for universe-wide stock-strategy tests. Neither tool can promise profits. A backtest is a simulation.</p>
+<p>Some people will use both: TradingView for charts and single-symbol research, TiltKiller to test a stock strategy and run it every day. Others will find TiltKiller is all they need. Neither tool can promise profits. A backtest is a simulation.</p>
 
 
 
@@ -198,7 +195,7 @@ article .impact-short h2{font-size:24px;margin-top:40px}
 <!-- impact:start -->
 <h2 id="on-an-account">What this looks like on a $100,000 account (simulated)</h2>
 <div class="impact impact-short">
-<p>A backtest is only useful if it shows what the rules would have done to an account, including in bad stretches. Here is a simulated run from stratBacktest: an example strategy tested on three years of market data, cash only, with progressive exposure setting the risk on each trade. The account is a hypothetical one.</p>
+<p>A backtest is only useful if it shows what the rules would have done to an account, including in bad stretches. Here is a simulated run from TiltKiller: an example strategy tested on three years of market data, cash only, with progressive exposure setting the risk on each trade. The account is a hypothetical one.</p>
 <div class="scen-grid">
 <div class="scen"><div class="num pos"><b>$266,272</b><span>from $100,000, Nov 27, 2023 to Nov 25, 2026 (cash only)</span></div></div>
 <div class="scen"><div class="num pos"><b>38.7% a year</b><span>average yearly growth</span></div></div>
@@ -211,25 +208,25 @@ article .impact-short h2{font-size:24px;margin-top:40px}
 <!-- impact:end -->
 
 <div class="cta-box">
-<h2>Try the comparison in stratBacktest</h2>
-<p>Build a stock strategy in seven steps, backtest it on three years of market data, and see the account impact. stratBacktest is in beta and invite-only.</p>
-<div class="btn-row"><a class="ghost-btn" href="https://backtest.tiltkiller.com">Open stratBacktest (in beta)</a><a class="ghost-btn" href="/stratbacktest/">What stratBacktest does</a></div>
+<h2>Try it in TiltKiller</h2>
+<p>Build a stock strategy in seven steps, backtest it on three years of market data, and see the account impact. Then let the same rules build your buy list and send your alerts. TiltKiller is in beta and invite-only.</p>
+<div class="btn-row"><a class="ghost-btn" href="https://backtest.tiltkiller.com">Open TiltKiller (in beta)</a><a class="ghost-btn" href="/#how-it-works">How TiltKiller works</a></div>
 </div>
 
 <h2 id="faq">Common questions</h2>
 <details class="faq"><summary>Do I have to write Pine Script to backtest on TradingView?</summary><p>No. TradingView lets you add built-in strategies and community strategies to a chart without writing code. To test your own custom rules, you write them in Pine Script, TradingView’s programming language.</p></details>
-<details class="faq"><summary>Does stratBacktest replace TradingView?</summary><p>No. TradingView is a full charting platform. stratBacktest is a stock-strategy backtester. Many traders will keep using TradingView for charts and use stratBacktest when they want to test a stock strategy across many names without writing code.</p></details>
-<details class="faq"><summary>Can I test a whole list of stocks at once?</summary><p>TradingView’s Strategy Report tests the strategy on the symbol on the chart, one strategy at a time. stratBacktest runs the same written rules across a universe: every liquid US stock and ETF that meets your filters, or TiltKiller’s 662 theme stocks.</p></details>
-<details class="faq"><summary>Can I test progressive exposure in stratBacktest?</summary><p>Yes. In Account Performance you can use a fixed risk per trade or a progressive one: a lowest risk, a highest risk, and how many recent trades it looks at. Risk examples in TiltKiller materials top out at 0.5% per trade. Progressive exposure is closely associated with trader Mark Minervini; TiltKiller is not affiliated with him.</p></details>
-<details class="faq"><summary>Is stratBacktest free?</summary><p>stratBacktest is in beta and invite-only. It is not offered as a free public tool. TradingView’s Basic plan includes basic strategy backtesting; deeper history and finer bar detail are on higher paid plans.</p></details>
+<details class="faq"><summary>Does TiltKiller replace TradingView?</summary><p>For many swing traders it can replace TradingView in the day-to-day workflow: the strategy, the backtest, the buy list, the alerts and the positions are all in TiltKiller, so you don’t need a separate charting subscription to follow the plan. It is not a full charting platform; if you want TradingView’s charts and markets for research, keep it.</p></details>
+<details class="faq"><summary>Can I test a whole list of stocks at once?</summary><p>TradingView’s Strategy Report tests the strategy on the symbol on the chart, one strategy at a time. TiltKiller runs the same written rules across a universe: every liquid US stock and ETF that meets your filters, or TiltKiller’s 662 theme stocks.</p></details>
+<details class="faq"><summary>Can I test progressive exposure in TiltKiller?</summary><p>Yes. In Account Performance you can use a fixed risk per trade or a progressive one: a lowest risk, a highest risk, and how many recent trades it looks at. Risk examples in TiltKiller materials top out at 0.5% per trade. Progressive exposure is closely associated with trader Mark Minervini; TiltKiller is not affiliated with him.</p></details>
+<details class="faq"><summary>Is TiltKiller free?</summary><p>TiltKiller is in beta and invite-only. It is not offered as a free public tool. TradingView’s Basic plan includes basic strategy backtesting; deeper history and finer bar detail are on higher paid plans.</p></details>
 
 <p class="legal-note">Sources: TradingView’s help on the <a href="https://www.tradingview.com/support/solutions/43000764138-tradingview-strategy-report-how-to-start/" rel="noopener">Strategy Report</a>, <a href="https://www.tradingview.com/support/solutions/43000666265-how-deep-backtesting-works/" rel="noopener">Deep Backtesting</a>, and <a href="https://www.tradingview.com/support/solutions/43000786180-detalization-and-execution/" rel="noopener">bar detalization</a>, plus the <a href="https://www.tradingview.com/pine-script-docs/concepts/strategies/" rel="noopener">Pine Script strategies documentation</a>, checked in November 2026. TradingView and Pine Script are trademarks of their owner. TiltKiller is not affiliated with TradingView.</p>
 <p class="byline">TiltKiller was built by <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a> (<a href="https://x.com/ioTrader" target="_blank" rel="noopener">@ioTrader on X</a>).</p>
 </article></main>
 
 <footer><div class="wrap">
-  <p class="foot-links"><a href="/stratbacktest/">stratBacktest</a><a href="/stratalerts/">stratAlerts</a><a href="/backtesting-and-progressive-exposure/">Backtesting guide</a><a href="/stratbacktest-vs-tradingview/">vs TradingView</a><a href="/trendspider-alternatives/">TrendSpider alternatives</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://x.com/tiltkillerapp" rel="noopener">@tiltkillerapp on X</a></p>
-  <p>&copy; 2026 Innovative Objects LLC. TiltKiller is a family of trading products operated by Innovative Objects LLC.</p>
+  <p class="foot-links"><a href="/#how-it-works">How it works</a><a href="/rules/">High Growth Leaders</a><a href="/backtest/">Backtest results</a><a href="/backtesting-and-progressive-exposure/">Backtesting guide</a><a href="/stratbacktest-vs-tradingview/">vs TradingView</a><a href="/trendspider-alternatives/">TrendSpider alternatives</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://x.com/tiltkillerapp" rel="noopener">@tiltkillerapp on X</a></p>
+  <p>&copy; 2026 Innovative Objects LLC. TiltKiller is operated by Innovative Objects LLC.</p>
   <p class="disc">TiltKiller is an educational tool and does not provide financial advice. Trading involves risk of loss. Backtested and simulated results are hypothetical and do not guarantee future results. No rule, alert or position-sizing method can guarantee profits.</p>
 </div></footer>
 <script data-goatcounter="https://tiltkiller.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

@@ -1,3 +1,9 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/stratbacktest", "destination": "/#how-it-works", "permanent": true },
+    { "source": "/stratbacktest/", "destination": "/#how-it-works", "permanent": true },
+    { "source": "/stratalerts", "destination": "/#how-it-works", "permanent": true },
+    { "source": "/stratalerts/", "destination": "/#how-it-works", "permanent": true }
+  ]
 }
