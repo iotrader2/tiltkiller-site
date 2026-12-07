@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progressive Exposure: Trade Smaller When You're Cold, Step Up When You're Hot · TiltKiller</title>
+<meta name="description" content="Progressive exposure flips the usual tilt: risk less when recent trades are losing, and step up only after they're working. A testable sizing rule, with a simulated backtest.">
+<link rel="canonical" href="https://tiltkiller.com/articles/progressive-exposure/">
+<meta property="og:site_name" content="TiltKiller"><meta property="og:locale" content="en_US">
+<meta property="og:type" content="article"><meta property="og:url" content="https://tiltkiller.com/articles/progressive-exposure/">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-07">
+<meta property="og:title" content="Progressive Exposure: Trade Smaller When You're Cold, Step Up When You're Hot · TiltKiller"><meta property="og:description" content="Progressive exposure flips the usual tilt: risk less when recent trades are losing, and step up only after they're working. A testable sizing rule, with a simulated backtest.">
+<meta property="og:image" content="https://tiltkiller.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@tiltkillerapp">
+<meta name="twitter:title" content="Progressive Exposure: Trade Smaller When You're Cold, Step Up When You're Hot · TiltKiller"><meta name="twitter:description" content="Progressive exposure flips the usual tilt: risk less when recent trades are losing, and step up only after they're working. A testable sizing rule, with a simulated backtest."><meta name="twitter:image" content="https://tiltkiller.com/img/og.jpg"><meta name="twitter:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#07090d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Progressive Exposure: Trade Smaller When You're Cold, Step Up When You're Hot","description":"Progressive exposure flips the usual tilt: risk less when recent trades are losing, and step up only after they're working. A testable sizing rule, with a simulated backtest.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","mainEntityOfPage":"https://tiltkiller.com/articles/progressive-exposure/","image":"https://tiltkiller.com/img/og.jpg","author":{"@type":"Person","name":"ioTrader","url":"https://x.com/ioTrader"},"publisher":{"@type":"Organization","name":"TiltKiller","url":"https://tiltkiller.com/","logo":{"@type":"ImageObject","url":"https://tiltkiller.com/img/ragnar-512.jpg"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TiltKiller","item":"https://tiltkiller.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://tiltkiller.com/articles/"},{"@type":"ListItem","position":3,"name":"Progressive exposure","item":"https://tiltkiller.com/articles/progressive-exposure/"}]}</script>
+<style>
+:root{--bg:#07090d;--card:#0f141c;--text:#e6e9ef;--muted:#8b93a7;--blue:#38bdf8;--line:#1b2330}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--blue)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;gap:10px;padding:18px 0;font-weight:700;font-size:20px;flex-wrap:wrap}
+nav img{width:40px;height:40px;border-radius:50%}
+nav .home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+nav .links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.navlink{font-size:14px;font-weight:600;color:#e6e9ef;text-decoration:none;padding:8px 16px;border:1px solid rgba(56,189,248,.45);border-radius:999px;transition:all .2s}
+.navlink:hover,.navlink.on{background:rgba(56,189,248,.12);border-color:#38bdf8;color:#38bdf8}
+a:focus-visible,.navlink:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hero{padding:28px 0 8px}
+.crumb{display:flex;gap:8px;flex-wrap:wrap;padding:2px 0 14px;font-size:13px;font-weight:600;color:var(--muted)}
+.crumb a{color:var(--blue);text-decoration:none}.crumb a:hover{text-decoration:underline}.crumb .sep{opacity:.55}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.08);padding:5px 10px;border-radius:999px;margin:0 0 14px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 14px;max-width:18em}
+.dek{max-width:40rem;margin:0;color:var(--text);font-size:clamp(18px,2.4vw,22px);line-height:1.45;font-weight:600}
+.meta{margin:16px 0 0;color:var(--muted);font-size:14px}
+.meta a{font-weight:650}
+article{max-width:42rem;padding:8px 0 28px}
+article h2{font-size:clamp(24px,3vw,30px);line-height:1.25;margin:44px 0 12px}
+article p,article li{color:#c9cfdb;font-size:17.5px;line-height:1.7}
+article p{margin:0 0 16px}
+article ul,article ol{padding-left:1.25em;margin:0 0 16px}
+article li{margin:8px 0}
+article strong{color:var(--text)}
+article blockquote{margin:18px 0;padding:4px 0 4px 16px;border-left:3px solid var(--blue)}
+article blockquote p{color:var(--text);font-size:18px;line-height:1.55}
+.callout{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+.callout p:last-child{margin-bottom:0}
+.callout.warn{border-left:3px solid #f43f5e}
+.cta-box{background:linear-gradient(135deg,rgba(15,20,28,.95),rgba(12,18,28,.9));border:1px solid rgba(56,189,248,.35);border-radius:14px;padding:22px;margin:28px 0}
+.cta-box h2{margin:0 0 8px;font-size:24px}
+.cta-box p{margin-bottom:14px}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 18px;border-radius:10px;background:var(--blue);color:#05121c;font-weight:700;font-size:15.5px;text-decoration:none}
+.btn:hover{background:#7dd3fc}
+.ghost-btn{display:inline-block;padding:12px 18px;border-radius:10px;border:1px solid rgba(56,189,248,.45);color:var(--text);font-weight:600;font-size:15.5px;text-decoration:none}
+.ghost-btn:hover{background:rgba(56,189,248,.1);border-color:#38bdf8;color:#38bdf8}
+.note{color:var(--muted);font-size:14px;margin:10px 0 0}
+.byline{color:var(--muted);font-size:14px;margin-top:28px}
+.sources{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.sources h2{font-size:16px;margin:0 0 8px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.sources p,.sources li{color:var(--muted);font-size:14px;line-height:1.55}
+.sources ul{padding-left:1.2em;margin:0}
+.sources li{margin:6px 0}
+footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:12px}
+footer .disc{max-width:760px}
+footer .foot-links{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 12px}
+footer .foot-links a{color:var(--muted);text-decoration:none;font-weight:600}
+footer .foot-links a:hover{color:var(--blue)}
+@media(max-width:560px){nav .links{width:100%;margin-left:0;gap:6px}.navlink{padding:7px 12px;font-size:13px}article p,article li{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="home" href="/"><img src="/img/ragnar-160.png" alt="">TiltKiller</a>
+  <div class="links">
+    <a class="navlink" href="/#how-it-works">How it works</a>
+    <a class="navlink" href="/rules/">Strategy</a>
+    <a class="navlink" href="/backtest/">Backtest results</a>
+    <a class="navlink on" href="/articles/" aria-current="page">Articles</a>
+  </div>
+</nav>
+<header class="hero">
+  <p class="crumb"><a href="/">TiltKiller</a><span class="sep">›</span><a href="/articles/">Articles</a><span class="sep">›</span><span>Progressive exposure</span></p>
+  <p class="kicker">Results, not mood</p>
+  <h1>Progressive exposure: trade smaller when you're cold, step up when you're hot</h1>
+  <p class="dek">Let your recent results, not your mood, decide how hard you press.</p>
+  <p class="meta">December 7, 2026 · <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a></p>
+</header>
+<main>
+<article>
+<p>Most traders get this backward. After a string of losses they size up to “win it back,” and after a hot streak they get nervous and shrink. That’s the tilt in TiltKiller: the urge to press hardest exactly when you’re trading worst. <strong>Progressive exposure</strong> flips that: you risk <em>less</em> when your recent trades are losing, and step up <em>gradually</em> only after your recent trades are working.</p>
+<p>The idea was popularized by trader and author <strong>Mark Minervini</strong>, who has long talked about earning the right to trade bigger by first proving your trades are working. <em>(TiltKiller is not affiliated with or endorsed by Mark Minervini.)</em> The longer explainer of how TiltKiller’s backtest setting works is in the <a href="/backtesting-and-progressive-exposure/">backtesting and progressive exposure</a> guide. This article is the argument for writing that dial into your rules, and what one simulated run looked like.</p>
+
+<h2 id="why">Why it makes sense</h2>
+<p>Trading results come in streaks. Some stretches of the market reward your setup and some punish it. You can’t know in advance which one you’re in, but your last handful of trades give you a clue.</p>
+<ul>
+  <li><strong>When you’re cold,</strong> small size keeps losses small while the market isn’t cooperating.</li>
+  <li><strong>When you’re hot,</strong> a bit more size lets the good stretches count for more.</li>
+  <li><strong>A hard cap</strong> keeps “a bit more” from turning into reckless.</li>
+</ul>
+<p>That dial belongs with the written half of a hybrid process, alongside <a href="/articles/position-sizing/">consistent position sizing</a>: risk per trade, exposure, the exit, and when to step back. Your judgment still picks which qualifying setup to take. It does not renegotiate the size because you feel sure, or because you want the morning’s loss back before the close. <a href="/articles/discretionary-vs-systematic-trading/">Discretionary vs. systematic trading</a> is the longer version of that split.</p>
+
+<h2 id="testable">A simple, testable version</h2>
+<p>Here’s how one rule set in a TiltKiller backtest handled it:</p>
+<ul>
+  <li>Start at a base risk of <strong>0.1%</strong> per trade.</li>
+  <li>Look at the <strong>last 10 trades.</strong> For each winner in that window, add <strong>0.04%</strong> to the risk per trade.</li>
+  <li>Never go above <strong>0.5%</strong> per trade.</li>
+  <li>Keep a written <strong>cap on new risk per day</strong>, so the most you can add in a day stays known.</li>
+</ul>
+<p>Because it’s written down, it can be tested. No gut call about when to press, and no “I can feel a winner coming” after five losers in a row.</p>
+<p>There’s a practical catch, though: progressive exposure is hard to do by hand. Before every trade you have to look back over your last 10 trades, count the winners, step your risk up or down, keep it under the 0.5% cap, and then work out the right number of shares. Do that in a hurry before the open and it’s easy to slip a decimal and size a trade far bigger than you meant to. A written rule, checked the same way every time, leaves much less room for that kind of sizing mistake. Your calculator app will miss you, but your account won’t.</p>
+
+<aside class="cta-box" aria-label="Sign up for TiltKiller">
+  <h2>Write the dial down. Then test it.</h2>
+  <p>Progressive exposure is a sizing rule you can put on paper and run in a backtest. In TiltKiller’s Account Performance view you can compare flat sizing with progressive on the same rules, cash only. TiltKiller also checks whether a setup fits the rules you wrote. You still make the final call on the trade. Closed beta, invite only. If you aren’t in yet, sign in and ask to be let in.</p>
+  <div class="btn-row">
+    <a class="btn" href="https://app.tiltkiller.com">Open TiltKiller (in beta)</a>
+  </div>
+  <p class="note">Simulated results are hypothetical. They are a way to look at the rule.</p>
+</aside>
+
+<h2 id="backtest">What the backtest showed (simulated)</h2>
+<p><em>This is a simulated TiltKiller run, cash only (no margin), from 2023-11-27 to 2026-11-25, using the progressive exposure rules above. It is not a real account, and past results don’t predict future ones.</em></p>
+<ul>
+  <li>Starting balance <strong>$100,000</strong>, ending balance <strong>$266,272</strong> (+166%), or <strong>38.7% a year</strong></li>
+  <li>Largest drop from a peak: <strong>−16.0%</strong></li>
+  <li><strong>1,057 trades taken</strong>, <strong>668 skipped</strong> by the rules</li>
+  <li>At most <strong>33 positions</strong> open at once</li>
+  <li>Average risk per trade <strong>0.17%</strong>, highest <strong>0.46%</strong></li>
+  <li>Longest time below a previous peak: <strong>249 days</strong> (2024-05-30 to 2025-02-03)</li>
+  <li><strong>21 of 37 months</strong> up. Best month <strong>+19.2%</strong> (Feb 2025), worst <strong>−5.1%</strong> (May 2025)</li>
+</ul>
+<p>Two things stand out. First, the <em>average</em> risk was only 0.17%. Most of the time the rules kept size small, and they stepped up only when trades were working. Second, even with that care, there was a 249-day stretch below a previous high. Progressive exposure doesn’t remove drawdowns. It helps you get through them with smaller bets. The same simulated account, with charts and month-by-month detail, is on the <a href="/backtesting-and-progressive-exposure/#on-an-account">backtesting guide</a>.</p>
+
+<h2 id="fine-print">The fine print that matters</h2>
+<ul>
+  <li><strong>Open risk stacks.</strong> Winners held overnight still carry risk while new trades come in. In the published <a href="/backtest/">High Growth Leaders simulated backtest</a>, at a fixed 0.5% per trade, peak total open risk reached 2.5%. The <a href="/backtesting-and-progressive-exposure/">backtesting guide</a> restates that peak.</li>
+  <li><strong>Stops can be skipped.</strong> A stock can gap down past your stop, so an actual loss can be bigger than planned.</li>
+  <li><strong>Skipped trades are part of the plan.</strong> In this run, 668 trades were skipped by the rules. Some of them would probably have been winners. That’s the price of keeping risk limits fixed.</li>
+  <li><strong>Simulated isn’t live.</strong> Backtests can’t fully capture fills, slippage, or your own nerves.</li>
+</ul>
+
+<h2 id="try-it">Try it on your own rules</h2>
+<p>The interesting question isn’t whether this exact run is good. It’s whether <em>your</em> setup behaves better with progressive exposure than with flat sizing. Run both and compare the drawdowns, not just the ending balance.</p>
+<p><strong>Test your own rules:</strong> TiltKiller (invite-only beta, <a href="https://app.tiltkiller.com">https://app.tiltkiller.com</a>) has an Account Performance view that’s cash only, with optional progressive exposure, so you can compare flat and progressive sizing on the same rules. That is a backtest setting. It is not a claim that the live app forces progressive exposure, stops, or a share count on every trade. TiltKiller tells you whether a setup fits the rules you wrote. You make the final call.</p>
+<p>Three reasons to open the beta:</p>
+<ul>
+  <li><strong>Compare progressive and flat sizing</strong> on the same written rules in Account Performance, cash only, with no margin.</li>
+  <li><strong>Check a setup against those rules</strong> before you decide, including the share count that comes from the risk you wrote, not from how sure you feel.</li>
+  <li><strong>Backtest on about three years</strong> of daily and 15-minute market data, the window described in <a href="/#how-it-works">how TiltKiller works</a>, and look at a simulated account with its rough stretches included.</li>
+</ul>
+<p>Invite-only beta. Simulated results are hypothetical. They don’t predict what happens next. If you don’t have an invite yet, sign in and ask to be let in.</p>
+<div class="callout">
+  <p><em>Educational content only, not financial advice. All TiltKiller figures are from a simulated backtest, not a real account. Past and simulated results don’t predict future results. Trading involves risk, including loss of principal.</em></p>
+</div>
+
+<aside class="cta-box" aria-label="Sign up for TiltKiller">
+  <h2>Press when it’s working. Pull back when it isn’t.</h2>
+  <p>Put that dial in the written rules, then see what it does to a simulated account. TiltKiller is the closed beta where you can test progressive exposure beside flat sizing, and check the next setup against the rules you wrote. The trade is still your call.</p>
+  <div class="btn-row">
+    <a class="btn" href="https://app.tiltkiller.com">Open TiltKiller (in beta)</a>
+    <a class="ghost-btn" href="/#how-it-works">How TiltKiller works</a>
+  </div>
+  <p class="note">Invite only. Sign in, and if the door’s shut, ask to be let in.</p>
+</aside>
+
+<section class="sources" aria-label="Sources">
+  <h2>Sources</h2>
+  <ul>
+    <li>Mark Minervini, interviewed by Ben Hobson for Stockopedia (17 Apr 2018), on progressive exposure as testing the water with pilot positions before stepping exposure up: <a href="https://www.stockopedia.com/content/mark-minervini-interview-how-to-trade-like-a-champion-353963/" rel="noopener">Mark Minervini Interview — How to trade like a champion</a>. TiltKiller is not affiliated with or endorsed by Mark Minervini.</li>
+  </ul>
+</section>
+
+<p class="byline">TiltKiller was built by <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a> (<a href="https://x.com/ioTrader" target="_blank" rel="noopener">@ioTrader on X</a>).</p>
+<p class="byline"><a href="/articles/position-sizing/">Position sizing</a> · <a href="/articles/discretionary-vs-systematic-trading/">Discretionary vs. systematic trading</a> · <a href="/backtesting-and-progressive-exposure/">Backtesting guide</a> · <a href="/articles/">All articles</a></p>
+</article>
+</main>
+</div>
+<footer><div class="wrap">
+  <p class="foot-links"><a href="/#how-it-works">How it works</a><a href="/rules/">High Growth Leaders</a><a href="/backtest/">Backtest results</a><a href="/articles/">Articles</a><a href="/backtesting-and-progressive-exposure/">Backtesting guide</a><a href="/stratbacktest-vs-tradingview/">vs TradingView</a><a href="/trendspider-alternatives/">TrendSpider alternatives</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://x.com/tiltkillerapp" rel="noopener">@tiltkillerapp on X</a></p>
+  <p>&copy; 2026 Innovative Objects LLC. TiltKiller is operated by Innovative Objects LLC.</p>
+  <p class="disc">TiltKiller is an educational tool and does not provide financial advice. Trading involves risk of loss. Backtested and simulated results are hypothetical and do not guarantee future results. No rule, alert, or position-sizing method can guarantee profits.</p>
+</div></footer>
+<script data-goatcounter="https://tiltkiller.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
