@@ -20,7 +20,7 @@ Revenge trading belongs in that same argument. After a loss, unruled discretion 
 
 Match these. Don’t contradict them, and don’t “fix” older pages in passing.
 
-- One app, named TiltKiller. Invite-only closed beta. Sign-in and “ask to be let in” live at https://backtest.tiltkiller.com. The button label on the site is “Open TiltKiller (in beta)”.
+- One app, named TiltKiller. Invite-only closed beta. Sign-in and “ask to be let in” live at https://app.tiltkiller.com. The button label on the site is “Open TiltKiller (in beta)”.
 - Systematic rules find, filter, and size. The trader chooses from a short list of actionable setups. No setup, no trade. Judgment works inside the plan.
 - Size comes from risk, not from how sure you feel. High Growth Leaders uses a risk per trade you choose, typically 0.1% to 0.5%, and at most 3 new trades a day. At 0.5%, that cap is 1.5% of new risk in a day.
 - Market filters stop new buys when the environment is bad. Sitting out is part of the plan.
@@ -42,7 +42,7 @@ Educational only. Close with a disclaimer in the draft’s words, or the site’
 
 On a long article, put one CTA in the middle or near the end, and one at the end.
 
-- Link: https://backtest.tiltkiller.com
+- Link: https://app.tiltkiller.com
 - Label: “Open TiltKiller (in beta)”
 - Say that it is invite-only. You can mention that signing in before an invite lets someone ask to be let in, because the privacy policy says that.
 - Punchy is fine. No invented results.
