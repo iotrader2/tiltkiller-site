@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller</title>
+<meta name="description" content="A higher win rate made less money. Progressive exposure lost to fixed risk in a cash account. Ten backtest findings from three years of US stock data, with the caveats.">
+<link rel="canonical" href="https://tiltkiller.com/articles/backtesting-surprises/">
+<meta property="og:site_name" content="TiltKiller"><meta property="og:locale" content="en_US">
+<meta property="og:type" content="article"><meta property="og:url" content="https://tiltkiller.com/articles/backtesting-surprises/">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-09">
+<meta property="og:title" content="10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller"><meta property="og:description" content="A higher win rate made less money. Progressive exposure lost to fixed risk in a cash account. Ten backtest findings from three years of US stock data, with the caveats.">
+<meta property="og:image" content="https://tiltkiller.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@tiltkillerapp">
+<meta name="twitter:title" content="10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller"><meta name="twitter:description" content="A higher win rate made less money. Progressive exposure lost to fixed risk in a cash account. Ten backtest findings from three years of US stock data, with the caveats."><meta name="twitter:image" content="https://tiltkiller.com/img/og.jpg"><meta name="twitter:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#07090d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"10 Things That Surprised Me Backtesting a Trading Strategy","description":"A higher win rate made less money. Progressive exposure lost to fixed risk in a cash account. Ten backtest findings from three years of US stock data, with the caveats.","inLanguage":"en","datePublished":"2026-12-09","dateModified":"2026-12-09","mainEntityOfPage":"https://tiltkiller.com/articles/backtesting-surprises/","image":"https://tiltkiller.com/img/og.jpg","author":{"@type":"Person","name":"ioTrader","url":"https://x.com/ioTrader"},"publisher":{"@type":"Organization","name":"TiltKiller","url":"https://tiltkiller.com/","logo":{"@type":"ImageObject","url":"https://tiltkiller.com/img/ragnar-512.jpg"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TiltKiller","item":"https://tiltkiller.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://tiltkiller.com/articles/"},{"@type":"ListItem","position":3,"name":"Backtesting surprises","item":"https://tiltkiller.com/articles/backtesting-surprises/"}]}</script>
+<style>
+:root{--bg:#07090d;--card:#0f141c;--text:#e6e9ef;--muted:#8b93a7;--blue:#38bdf8;--line:#1b2330}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--blue)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;gap:10px;padding:18px 0;font-weight:700;font-size:20px;flex-wrap:wrap}
+nav img{width:40px;height:40px;border-radius:50%}
+nav .home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+nav .links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.navlink{font-size:14px;font-weight:600;color:#e6e9ef;text-decoration:none;padding:8px 16px;border:1px solid rgba(56,189,248,.45);border-radius:999px;transition:all .2s}
+.navlink:hover,.navlink.on{background:rgba(56,189,248,.12);border-color:#38bdf8;color:#38bdf8}
+a:focus-visible,.navlink:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hero{padding:28px 0 8px}
+.crumb{display:flex;gap:8px;flex-wrap:wrap;padding:2px 0 14px;font-size:13px;font-weight:600;color:var(--muted)}
+.crumb a{color:var(--blue);text-decoration:none}.crumb a:hover{text-decoration:underline}.crumb .sep{opacity:.55}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.08);padding:5px 10px;border-radius:999px;margin:0 0 14px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 14px;max-width:18em}
+.dek{max-width:40rem;margin:0;color:var(--text);font-size:clamp(18px,2.4vw,22px);line-height:1.45;font-weight:600}
+.meta{margin:16px 0 0;color:var(--muted);font-size:14px}
+.meta a{font-weight:650}
+article{max-width:42rem;padding:8px 0 28px}
+article h2{font-size:clamp(24px,3vw,30px);line-height:1.25;margin:44px 0 12px}
+article h3{font-size:clamp(18px,2.4vw,20px);line-height:1.3;margin:28px 0 10px;color:var(--text)}
+article p,article li{color:#c9cfdb;font-size:17.5px;line-height:1.7}
+article p{margin:0 0 16px}
+article ul,article ol{padding-left:1.25em;margin:0 0 16px}
+article li{margin:8px 0}
+article strong{color:var(--text)}
+.callout{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+.callout p:last-child{margin-bottom:0}
+.callout.warn{border-left:3px solid #f43f5e}
+.cta-box{background:linear-gradient(135deg,rgba(15,20,28,.95),rgba(12,18,28,.9));border:1px solid rgba(56,189,248,.35);border-radius:14px;padding:22px;margin:28px 0}
+.cta-box h2{margin:0 0 8px;font-size:24px}
+.cta-box p{margin-bottom:14px}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 18px;border-radius:10px;background:var(--blue);color:#05121c;font-weight:700;font-size:15.5px;text-decoration:none}
+.btn:hover{background:#7dd3fc}
+.ghost-btn{display:inline-block;padding:12px 18px;border-radius:10px;border:1px solid rgba(56,189,248,.45);color:var(--text);font-weight:600;font-size:15.5px;text-decoration:none}
+.ghost-btn:hover{background:rgba(56,189,248,.1);border-color:#38bdf8;color:#38bdf8}
+.note{color:var(--muted);font-size:14px;margin:10px 0 0}
+.byline{color:var(--muted);font-size:14px;margin-top:28px}
+.table-wrap{overflow-x:auto;margin:6px 0 18px;-webkit-overflow-scrolling:touch}
+table.compare{border-collapse:collapse;width:100%;min-width:420px;font-size:15px}
+table.compare caption{text-align:left;color:var(--muted);font-size:13.5px;padding-bottom:8px;line-height:1.45}
+table.compare th,table.compare td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+table.compare th{background:var(--card);color:var(--text);font-weight:650}
+table.compare td{color:#c9cfdb}
+table.compare th:first-child,table.compare td:first-child{font-weight:650;color:var(--text)}
+footer{padding:40px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:12px}
+footer .disc{max-width:760px}
+footer .foot-links{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 12px}
+footer .foot-links a{color:var(--muted);text-decoration:none;font-weight:600}
+footer .foot-links a:hover{color:var(--blue)}
+@media(max-width:560px){nav .links{width:100%;margin-left:0;gap:6px}.navlink{padding:7px 12px;font-size:13px}article p,article li{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="home" href="/"><img src="/img/ragnar-160.png" alt="">TiltKiller</a>
+  <div class="links">
+    <a class="navlink" href="/#how-it-works">How it works</a>
+    <a class="navlink" href="/rules/">Strategy</a>
+    <a class="navlink" href="/backtest/">Backtest results</a>
+    <a class="navlink on" href="/articles/" aria-current="page">Articles</a>
+  </div>
+</nav>
+<header class="hero">
+  <p class="crumb"><a href="/">TiltKiller</a><span class="sep">›</span><a href="/articles/">Articles</a><span class="sep">›</span><span>Backtesting surprises</span></p>
+  <p class="kicker">What the data pushed back on</p>
+  <h1>10 things that surprised me backtesting a trading strategy</h1>
+  <p class="dek">A higher win rate made less money. Progressive exposure lost to fixed risk in a cash account. Here are the results I didn’t expect.</p>
+  <p class="meta">December 9, 2026 · <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a></p>
+</header>
+<main>
+<article>
+<p>I’m <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a>. For about three years of US stock data, from November 2023 to November 2026, I backtested a long-only momentum strategy I call TiltKiller (rules v1.0 through v1.8). The data was daily and 15-minute bars across about 1,600 to 2,600 liquid names, depending on the universe. Separate ORB and TQQQ tests used 1-minute Alpaca bars. Daily setups pick the names (Trend Leader, EMA Crossback, MA Undercut and Rally). A 15-minute trigger gets you in. The stop starts under the signal candle’s low, gets raised once after five candles, then trails under the 5-day low after entry day, with a sale before earnings. These are backtest findings, not a pitch for any one feature of the app.</p>
+<p>Two words show up a lot below. <strong>R</strong> is one unit of risk on a trade: the dollars from entry to the initial stop. A trade that makes 3R made three times what you risked. Max drawdown is in R unless I show a percent. <strong>CAGR</strong> is the yearly growth rate from a cash-only account simulation (no margin) at a stated risk per trade. R totals assume every signal is taken. Account percentages do not, because cash runs out. Keep that split in mind when you read the figures.</p>
+<p>The published High Growth Leaders run on the <a href="/backtest/">backtest page</a> is the same family of rules. This article is the pile of surprises that showed up while building it.</p>
+
+<h2 id="surprises">The ten surprises</h2>
+
+<h3 id="s1">1. A higher win rate made less money, every time</h3>
+<p>v1.8 wins only 23% of trades, and it still averages about +0.81R a trade. I tried three exit plans built to raise the win rate into the 37–48% range. At 0.5% risk per trade, cash only, they cut CAGR from 49% down to 6–10%. A 23% win rate is the price of an average trade near +0.8R. The profit comes from a few big winners. Chasing a prettier win rate sold those winners early.</p>
+
+<h3 id="s2">2. A tighter trailing stop wiped out the whole edge</h3>
+<p>Trailing under each 15-minute candle’s low took v1.8 from +307R to +0.4R. The win rate nearly doubled, from 23% to 43.5%, because every trade ended on entry day. All of v1.8’s profit came from the 127 trades held overnight. With no ceiling on how tight that trail could get, the same idea went to −49R. Slippage on a stop that close was about 0.05R a trade, and it added up.</p>
+
+<h3 id="s3">3. Moving the stop to breakeven hurt</h3>
+<p>Breakeven at +1R cut CAGR from 49% to 22%. Plenty of the big winners come back to entry before they run. Keeping the first stop unchanged all day did better than v1.8’s raise after five candles: +328.9R versus +307.1R. Feeling safer was expensive.</p>
+
+<h3 id="s4">4. Tight consolidation before the breakout was worse</h3>
+<p>In a 15-minute breakout test, the biggest winners had wider signal candles (about 0.19 ATR versus 0.15) and wider ranges before the signal. A tight pattern puts the stop close, and noise takes it out. The useful filter was the opposite: a signal candle of at least 0.25 ATR. Widening the stop to 1 ATR raised the win rate from 6.5% to 26.7% and cut max drawdown from 1,530R to 287R.</p>
+
+<h3 id="s5">5. More stocks made results worse</h3>
+<p>I ran v1.8 on a curated list of about 680 names, then on the full liquid universe of 2,663. The bigger list took more trades and made less money, with a deeper drawdown. A written cap of at most three new trades a day filled up with weaker names once the universe got huge.</p>
+<div class="table-wrap">
+<table class="compare">
+  <caption>v1.8 on a curated list versus the full liquid universe (simulated)</caption>
+  <thead>
+    <tr><th></th><th>Curated (~680)</th><th>Full (2,663)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Trades</td><td>378</td><td>514</td></tr>
+    <tr><td>Total R</td><td>+307R</td><td>+246R</td></tr>
+    <tr><td>Max drawdown</td><td>30.7R</td><td>50.4R</td></tr>
+    <tr><td>2024</td><td>+45.5R</td><td>−2.0R</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="s6">6. But the curated list was flattering itself</h3>
+<p>A 662-name list included 104 theme stocks added after they had already run (APLD, RGTI, OKLO, ASTS, and the rest of that crowd). Those 104 names produced 36% of total R. That’s hindsight dressed up as research.</p>
+<p>The honest replacement was a universe re-picked each day: the top 25% of stocks by six-month return. It matched the curated list, 32.9% versus 32.4% CAGR, with no peeking. Every cutoff from the top 15% to the top 30% landed between 31% and 33% CAGR. Relative strength picks the stocks. A hand-built “theme” list mostly congratulates you for remembering last year’s winners.</p>
+
+<aside class="cta-box" aria-label="Sign up for TiltKiller">
+  <h2>Write the rule. Then see if it survives the data.</h2>
+  <p>TiltKiller shows you each day whether a setup fits the rules you wrote. You make the call on the trade. The same rules can be run in a backtest, including a cash-only account view. Closed beta, invite only. If you aren’t in yet, sign in and ask to be let in.</p>
+  <div class="btn-row">
+    <a class="btn" href="https://app.tiltkiller.com">Open TiltKiller (in beta)</a>
+    <a class="ghost-btn" href="/backtest/">Backtest results</a>
+  </div>
+  <p class="note">Simulated results are hypothetical. They are a way to look at the rule.</p>
+</aside>
+
+<h3 id="s7">7. Making extended stocks off-limits removed the best trades</h3>
+<p>Skipping Trend Leader buys that were far above their averages threw away winners worth about +1.9R to +2.8R each. A cap only helped on pullback setups: skipping buys more than 1.25 ATR above the 10 EMA added about 1.5 points of CAGR and cut drawdown from −11.0% to −9.3%. “Don’t buy extended” sounds careful. On the Trend Leader setup, it was how I deleted the trades that paid for everything.</p>
+
+<h3 id="s8">8. The Strat’s timeframe continuity was a good market filter and a bad stock filter</h3>
+<p>As a stock filter, instead of an MA trend rule, it cut total R by 30–40%, and 2026 went negative. The best winners are often bought on a pullback below the week’s or month’s open, which continuity excludes. As a market filter on QQQ or SPY, deciding which days to trade at all, it worked. Same idea. Wrong place.</p>
+
+<h3 id="s9">9. Progressive exposure lost to fixed risk in a cash-only account</h3>
+<p>This one fights the usual advice, including an article I published here. <a href="/articles/progressive-exposure/">Progressive exposure</a> (raise risk after winners, Minervini-style) lost to fixed risk when the account was cash only. Cash, not the signal list, was the limit.</p>
+<div class="table-wrap">
+<table class="compare">
+  <caption>Cash-only account simulation, progressive versus fixed risk</caption>
+  <thead>
+    <tr><th></th><th>Fixed 0.25%</th><th>Progressive 0.25–1%</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Ending balance</td><td>$296k</td><td>$239k</td></tr>
+    <tr><td>Largest drop</td><td>13.1%</td><td>18.8%</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Bigger positions tied up cash, so 194 fewer trades were taken. At 0.5% risk, 131 of 379 signals were skipped because the money was already in open positions. The result depends on account constraints. In a cash-only account, stepping size up can mean you miss the next names on the list. Progressive exposure can still be worth testing on your own rules. On this run, with this cash limit, fixed risk won.</p>
+
+<h3 id="s10">10. Hedging with the inverse ETF was worst; holding the plain index was best</h3>
+<p>Separate test: a $40,000 account in TQQQ with a 20/50 EMA exit, same three years. When out of TQQQ, holding QQQ beat cash, and SQQQ was last.</p>
+<div class="table-wrap">
+<table class="compare">
+  <caption>When out of TQQQ, what to hold ($40k start, simulated)</caption>
+  <thead>
+    <tr><th>When out, hold</th><th>Ending</th><th>CAGR</th><th>Max drawdown</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>QQQ</td><td>$118,481</td><td>+42%</td><td>−41%</td></tr>
+    <tr><td>Cash</td><td>$103,455</td><td>+36%</td><td>−44%</td></tr>
+    <tr><td>TQQQ buy &amp; hold</td><td>$112,999</td><td>+40%</td><td>−58%</td></tr>
+    <tr><td>SQQQ</td><td>$47,869</td><td>+6%</td><td>−64%</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The exit sells near pullback lows, so SQQQ was bought right before every bounce, and QQQ caught it. The hedge did the opposite of what I wanted.</p>
+<p>Two runners-up from the ETF tests: a 10R profit target on a TQQQ opening-range breakout was never hit once in 599 trades (best trade made 5.1R). On the same signals, QQQ beat TQQQ per unit of risk, and costs hurt TQQQ about three times more per R because of its low share price.</p>
+
+<h2 id="mattered">What mattered most</h2>
+<p>Position sizing is the most important variable in trading, and the least recognized. The rest of the edge, in these tests, came from a short list.</p>
+<ul>
+  <li><strong>Hold the winners.</strong> Trail under the 5-day low and stay until the stop or an earnings sale. A few names did the heavy lifting (SNDK +224R, VST +207R, NET +177R, DELL +146R). A hard five-day max hold cut CAGR in half, from 49% to 26%.</li>
+  <li><strong>Give the initial stop room on intraday entries.</strong> 0.75–1 ATR beat a stop parked under the signal candle.</li>
+  <li><strong>Enter early on a real candle.</strong> Signal candle at least 0.25 ATR, and entries before about 10:15–10:45.</li>
+  <li><strong>Relative strength picks the stocks.</strong> RS ≥ 0.9 cut trades by about 70% and raised the average trade from 0.49R to 0.64R.</li>
+  <li><strong>One exit change beat v1.8 on both return and drawdown:</strong> sell on a daily close under the 10 EMA (51% versus 49% CAGR, −9.3% versus −9.9%).</li>
+  <li><strong>For drawdown:</strong> only buy stocks stronger than QQQ since today’s open (v1.4 to v1.5: trades 568 to 403, total R +372R to +320R, max drawdown 44.3R to 25.4R). A cap of at most three new trades a day (v1.0 to v1.4) raised total R from +329R to +372R and cut drawdown from 55R to 44R.</li>
+</ul>
+<p>From v1.0 to v1.8 the headline went from about +329R with a 55R drawdown to about +324R with a 25R drawdown: similar profit, less than half the drawdown, from a daily cap, the “stronger than QQQ since open” filter, and no entry right before earnings.</p>
+
+<h2 id="caveats">Caveats</h2>
+<div class="callout warn">
+  <p><strong>Short, mostly rising window.</strong> Three years of data, and most of the gain sat in 2025. This was not tested through a long bear market like 2022.</p>
+  <p><strong>In-sample.</strong> Many settings were picked on this same period. Live results should be expected lower.</p>
+  <p><strong>Two kinds of figures.</strong> R totals assume every signal is taken. CAGR and account figures use a cash-only simulation where some signals are skipped for lack of cash. Surprise #9 is what that difference looks like in practice.</p>
+  <p><strong>Unmodelled costs.</strong> Slippage was modelled at 0.03% a side, or 2 cents a share for the ETF tests. Overnight gaps can lose more than 1R; the worst gaps lost about 3–5R.</p>
+</div>
+
+<p>None of this is a reason to skip a backtest. It is a reason to read the drawdown, the skipped trades, and the year-by-year split before you fall in love with the ending balance.</p>
+<div class="callout">
+  <p><em>Educational content only, not financial advice. All figures above are from simulated backtests, not a real account. Past and simulated results don’t predict future results. Trading involves risk, including loss of principal.</em></p>
+</div>
+
+<aside class="cta-box" aria-label="Sign up for TiltKiller">
+  <h2>See which setups fit the rule. Then decide.</h2>
+  <p>TiltKiller shows you each day whether a setup fits your written rules. You make the call. Open the beta to backtest those rules on the same kind of window, including a cash-only account view, and to look at the <a href="/backtest/">published High Growth Leaders results</a>.</p>
+  <div class="btn-row">
+    <a class="btn" href="https://app.tiltkiller.com">Open TiltKiller (in beta)</a>
+    <a class="ghost-btn" href="/#how-it-works">How TiltKiller works</a>
+  </div>
+  <p class="note">Invite only. Sign in, and if the door’s shut, ask to be let in.</p>
+</aside>
+
+<p class="byline">TiltKiller was built by <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a> (<a href="https://x.com/ioTrader" target="_blank" rel="noopener">@ioTrader on X</a>).</p>
+<p class="byline"><a href="/articles/progressive-exposure/">Progressive exposure</a> · <a href="/articles/position-sizing/">Position sizing</a> · <a href="/backtest/">Backtest results</a> · <a href="/articles/">All articles</a></p>
+</article>
+</main>
+</div>
+<footer><div class="wrap">
+  <p class="foot-links"><a href="/#how-it-works">How it works</a><a href="/rules/">High Growth Leaders</a><a href="/backtest/">Backtest results</a><a href="/articles/">Articles</a><a href="/backtesting-and-progressive-exposure/">Backtesting guide</a><a href="/stratbacktest-vs-tradingview/">vs TradingView</a><a href="/trendspider-alternatives/">TrendSpider alternatives</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://x.com/tiltkillerapp" rel="noopener">@tiltkillerapp on X</a></p>
+  <p>&copy; 2026 Innovative Objects LLC. TiltKiller is operated by Innovative Objects LLC.</p>
+  <p class="disc">TiltKiller is an educational tool and does not provide financial advice. Trading involves risk of loss. Backtested and simulated results are hypothetical and do not guarantee future results. No rule, alert, or position-sizing method can guarantee profits.</p>
+</div></footer>
+<script data-goatcounter="https://tiltkiller.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
