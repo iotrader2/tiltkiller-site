@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller</title>
-<meta name="description" content="A higher win rate made less money. Progressive exposure lost to fixed risk in a cash account. Ten backtest findings from three years of US stock data, with the caveats.">
+<meta name="description" content="A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Ten backtest findings from three years of US stock data, with the caveats.">
 <link rel="canonical" href="https://tiltkiller.com/articles/backtesting-surprises/">
 <meta property="og:site_name" content="TiltKiller"><meta property="og:locale" content="en_US">
 <meta property="og:type" content="article"><meta property="og:url" content="https://tiltkiller.com/articles/backtesting-surprises/">
 <meta property="article:published_time" content="2026-12-09">
 <meta property="article:modified_time" content="2026-12-09">
-<meta property="og:title" content="10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller"><meta property="og:description" content="A higher win rate made less money. Progressive exposure lost to fixed risk in a cash account. Ten backtest findings from three years of US stock data, with the caveats.">
+<meta property="og:title" content="10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller"><meta property="og:description" content="A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Ten backtest findings from three years of US stock data, with the caveats.">
 <meta property="og:image" content="https://tiltkiller.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@tiltkillerapp">
-<meta name="twitter:title" content="10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller"><meta name="twitter:description" content="A higher win rate made less money. Progressive exposure lost to fixed risk in a cash account. Ten backtest findings from three years of US stock data, with the caveats."><meta name="twitter:image" content="https://tiltkiller.com/img/og.jpg"><meta name="twitter:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
+<meta name="twitter:title" content="10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller"><meta name="twitter:description" content="A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Ten backtest findings from three years of US stock data, with the caveats."><meta name="twitter:image" content="https://tiltkiller.com/img/og.jpg"><meta name="twitter:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#07090d">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"10 Things That Surprised Me Backtesting a Trading Strategy","description":"A higher win rate made less money. Progressive exposure lost to fixed risk in a cash account. Ten backtest findings from three years of US stock data, with the caveats.","inLanguage":"en","datePublished":"2026-12-09","dateModified":"2026-12-09","mainEntityOfPage":"https://tiltkiller.com/articles/backtesting-surprises/","image":"https://tiltkiller.com/img/og.jpg","author":{"@type":"Person","name":"ioTrader","url":"https://x.com/ioTrader"},"publisher":{"@type":"Organization","name":"TiltKiller","url":"https://tiltkiller.com/","logo":{"@type":"ImageObject","url":"https://tiltkiller.com/img/ragnar-512.jpg"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"10 Things That Surprised Me Backtesting a Trading Strategy","description":"A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Ten backtest findings from three years of US stock data, with the caveats.","inLanguage":"en","datePublished":"2026-12-09","dateModified":"2026-12-09","mainEntityOfPage":"https://tiltkiller.com/articles/backtesting-surprises/","image":"https://tiltkiller.com/img/og.jpg","author":{"@type":"Person","name":"ioTrader","url":"https://x.com/ioTrader"},"publisher":{"@type":"Organization","name":"TiltKiller","url":"https://tiltkiller.com/","logo":{"@type":"ImageObject","url":"https://tiltkiller.com/img/ragnar-512.jpg"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TiltKiller","item":"https://tiltkiller.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://tiltkiller.com/articles/"},{"@type":"ListItem","position":3,"name":"Backtesting surprises","item":"https://tiltkiller.com/articles/backtesting-surprises/"}]}</script>
 <style>
 :root{--bg:#07090d;--card:#0f141c;--text:#e6e9ef;--muted:#8b93a7;--blue:#38bdf8;--line:#1b2330}
@@ -90,12 +90,12 @@ footer .foot-links a:hover{color:var(--blue)}
   <p class="crumb"><a href="/">TiltKiller</a><span class="sep">›</span><a href="/articles/">Articles</a><span class="sep">›</span><span>Backtesting surprises</span></p>
   <p class="kicker">What the data pushed back on</p>
   <h1>10 things that surprised me backtesting a trading strategy</h1>
-  <p class="dek">A higher win rate made less money. Progressive exposure lost to fixed risk in a cash account. Here are the results I didn’t expect.</p>
+  <p class="dek">A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Here are the results I didn’t expect.</p>
   <p class="meta">December 9, 2026 · <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a></p>
 </header>
 <main>
 <article>
-<p>I’m <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a>. For about three years of US stock data, from November 2023 to November 2026, I backtested a long-only momentum strategy I call TiltKiller (rules v1.0 through v1.8). The data was daily and 15-minute bars across about 1,600 to 2,600 liquid names, depending on the universe. Separate ORB and TQQQ tests used 1-minute Alpaca bars. Daily setups pick the names (Trend Leader, EMA Crossback, MA Undercut and Rally). A 15-minute trigger gets you in. The stop starts under the signal candle’s low, gets raised once after five candles, then trails under the 5-day low after entry day, with a sale before earnings. These are backtest findings, not a pitch for any one feature of the app.</p>
+<p>I’m <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a>. For about three years of US stock data, from November 2023 to November 2026, I backtested a long-only momentum strategy I call TiltKiller (rules v1.0 through v1.8). The data was daily and 15-minute bars across about 1,600 to 2,600 liquid names, depending on the universe. Daily setups pick the names (Trend Leader, EMA Crossback, MA Undercut and Rally). A 15-minute trigger gets you in. The stop starts under the signal candle’s low, gets raised once after five candles, then trails under the 5-day low after entry day, with a sale before earnings. These are backtest findings, not a pitch for any one feature of the app.</p>
 <p>Two words show up a lot below. <strong>R</strong> is one unit of risk on a trade: the dollars from entry to the initial stop. A trade that makes 3R made three times what you risked. Max drawdown is in R unless I show a percent. <strong>CAGR</strong> is the yearly growth rate from a cash-only account simulation (no margin) at a stated risk per trade. R totals assume every signal is taken. Account percentages do not, because cash runs out. Keep that split in mind when you read the figures.</p>
 <p>The published High Growth Leaders run on the <a href="/backtest/">backtest page</a> is the same family of rules. This article is the pile of surprises that showed up while building it.</p>
 
@@ -150,50 +150,21 @@ footer .foot-links a:hover{color:var(--blue)}
 <h3 id="s8">8. The Strat’s timeframe continuity was a good market filter and a bad stock filter</h3>
 <p>As a stock filter, instead of an MA trend rule, it cut total R by 30–40%, and 2026 went negative. The best winners are often bought on a pullback below the week’s or month’s open, which continuity excludes. As a market filter on QQQ or SPY, deciding which days to trade at all, it worked. Same idea. Wrong place.</p>
 
-<h3 id="s9">9. Progressive exposure lost to fixed risk in a cash-only account</h3>
-<p>This one fights the usual advice, including an article I published here. <a href="/articles/progressive-exposure/">Progressive exposure</a> (raise risk after winners, Minervini-style) lost to fixed risk when the account was cash only. Cash, not the signal list, was the limit.</p>
-<div class="table-wrap">
-<table class="compare">
-  <caption>Cash-only account simulation, progressive versus fixed risk</caption>
-  <thead>
-    <tr><th></th><th>Fixed 0.25%</th><th>Progressive 0.25–1%</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Ending balance</td><td>$296k</td><td>$239k</td></tr>
-    <tr><td>Largest drop</td><td>13.1%</td><td>18.8%</td></tr>
-  </tbody>
-</table>
-</div>
-<p>Bigger positions tied up cash, so 194 fewer trades were taken. At 0.5% risk, 131 of 379 signals were skipped because the money was already in open positions. The result depends on account constraints. In a cash-only account, stepping size up can mean you miss the next names on the list. Progressive exposure can still be worth testing on your own rules. On this run, with this cash limit, fixed risk won.</p>
+<h3 id="s9">9. A minimum share price hurt</h3>
+<p>I tried a minimum share price filter. It hurt. The cheap names were the big winners. Screening them out for looking “safer” cut the trades that paid for the rest.</p>
 
-<h3 id="s10">10. Hedging with the inverse ETF was worst; holding the plain index was best</h3>
-<p>Separate test: a $40,000 account in TQQQ with a 20/50 EMA exit, same three years. When out of TQQQ, holding QQQ beat cash, and SQQQ was last.</p>
-<div class="table-wrap">
-<table class="compare">
-  <caption>When out of TQQQ, what to hold ($40k start, simulated)</caption>
-  <thead>
-    <tr><th>When out, hold</th><th>Ending</th><th>CAGR</th><th>Max drawdown</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>QQQ</td><td>$118,481</td><td>+42%</td><td>−41%</td></tr>
-    <tr><td>Cash</td><td>$103,455</td><td>+36%</td><td>−44%</td></tr>
-    <tr><td>TQQQ buy &amp; hold</td><td>$112,999</td><td>+40%</td><td>−58%</td></tr>
-    <tr><td>SQQQ</td><td>$47,869</td><td>+6%</td><td>−64%</td></tr>
-  </tbody>
-</table>
-</div>
-<p>The exit sells near pullback lows, so SQQQ was bought right before every bounce, and QQQ caught it. The hedge did the opposite of what I wanted.</p>
-<p>Two runners-up from the ETF tests: a 10R profit target on a TQQQ opening-range breakout was never hit once in 599 trades (best trade made 5.1R). On the same signals, QQQ beat TQQQ per unit of risk, and costs hurt TQQQ about three times more per R because of its low share price.</p>
+<h3 id="s10">10. Fixed profit targets hurt</h3>
+<p>Selling 25% of the position at 3R took CAGR from 49% to 40%. Same idea as chasing a higher win rate: locking in a tidy partial meant selling part of the winners that carried the strategy. Holding the whole position and trailing under the 5-day low did better.</p>
 
 <h2 id="mattered">What mattered most</h2>
-<p>Position sizing is the most important variable in trading, and the least recognized. The rest of the edge, in these tests, came from a short list.</p>
+<p>Position sizing is the most important variable in trading, and the least recognized. How you set risk per trade belongs in the same written rules; <a href="/articles/progressive-exposure/">progressive exposure</a> is one way to step that risk with recent results. The rest of the edge, in these tests, came from a short list.</p>
 <ul>
   <li><strong>Hold the winners.</strong> Trail under the 5-day low and stay until the stop or an earnings sale. A few names did the heavy lifting (SNDK +224R, VST +207R, NET +177R, DELL +146R). A hard five-day max hold cut CAGR in half, from 49% to 26%.</li>
   <li><strong>Give the initial stop room on intraday entries.</strong> 0.75–1 ATR beat a stop parked under the signal candle.</li>
   <li><strong>Enter early on a real candle.</strong> Signal candle at least 0.25 ATR, and entries before about 10:15–10:45.</li>
   <li><strong>Relative strength picks the stocks.</strong> RS ≥ 0.9 cut trades by about 70% and raised the average trade from 0.49R to 0.64R.</li>
   <li><strong>One exit change beat v1.8 on both return and drawdown:</strong> sell on a daily close under the 10 EMA (51% versus 49% CAGR, −9.3% versus −9.9%).</li>
-  <li><strong>For drawdown:</strong> only buy stocks stronger than QQQ since today’s open (v1.4 to v1.5: trades 568 to 403, total R +372R to +320R, max drawdown 44.3R to 25.4R). A cap of at most three new trades a day (v1.0 to v1.4) raised total R from +329R to +372R and cut drawdown from 55R to 44R.</li>
+  <li><strong>For drawdown:</strong> only buy stocks stronger than QQQ since today’s open (v1.4 to v1.5: trades 568 to 403, total R +372R to +320R, max drawdown 44.3R to 25.4R). A cap of at most three new trades a day (v1.0 to v1.4) raised total R from +329R to +372R and cut drawdown from 55R to 44R. A market filter that only entered or held while QQQ was above its daily 10 EMA was in the rules from v1.0.</li>
 </ul>
 <p>From v1.0 to v1.8 the headline went from about +329R with a 55R drawdown to about +324R with a 25R drawdown: similar profit, less than half the drawdown, from a daily cap, the “stronger than QQQ since open” filter, and no entry right before earnings.</p>
 
@@ -201,8 +172,8 @@ footer .foot-links a:hover{color:var(--blue)}
 <div class="callout warn">
   <p><strong>Short, mostly rising window.</strong> Three years of data, and most of the gain sat in 2025. This was not tested through a long bear market like 2022.</p>
   <p><strong>In-sample.</strong> Many settings were picked on this same period. Live results should be expected lower.</p>
-  <p><strong>Two kinds of figures.</strong> R totals assume every signal is taken. CAGR and account figures use a cash-only simulation where some signals are skipped for lack of cash. Surprise #9 is what that difference looks like in practice.</p>
-  <p><strong>Unmodelled costs.</strong> Slippage was modelled at 0.03% a side, or 2 cents a share for the ETF tests. Overnight gaps can lose more than 1R; the worst gaps lost about 3–5R.</p>
+  <p><strong>Two kinds of figures.</strong> R totals assume every signal is taken. CAGR and account figures use a cash-only simulation where some signals are skipped for lack of cash.</p>
+  <p><strong>Unmodelled costs.</strong> Slippage was modelled at 0.03% a side. Overnight gaps can lose more than 1R; the worst gaps lost about 3–5R.</p>
 </div>
 
 <p>None of this is a reason to skip a backtest. It is a reason to read the drawdown, the skipped trades, and the year-by-year split before you fall in love with the ending balance.</p>
