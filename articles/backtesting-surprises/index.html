@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller</title>
-<meta name="description" content="A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Ten backtest findings from three years of US stock data, with the caveats.">
+<meta name="description" content="A higher win rate made less money. A trailing 10-day low beat clever exits. One relative-strength check cut drawdown nearly in half. Ten backtest findings, with the caveats.">
 <link rel="canonical" href="https://tiltkiller.com/articles/backtesting-surprises/">
 <meta property="og:site_name" content="TiltKiller"><meta property="og:locale" content="en_US">
 <meta property="og:type" content="article"><meta property="og:url" content="https://tiltkiller.com/articles/backtesting-surprises/">
 <meta property="article:published_time" content="2026-12-19">
 <meta property="article:modified_time" content="2026-12-19">
-<meta property="og:title" content="10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller"><meta property="og:description" content="A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Ten backtest findings from three years of US stock data, with the caveats.">
+<meta property="og:title" content="10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller"><meta property="og:description" content="A higher win rate made less money. A trailing 10-day low beat clever exits. One relative-strength check cut drawdown nearly in half. Ten backtest findings, with the caveats.">
 <meta property="og:image" content="https://tiltkiller.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@tiltkillerapp">
-<meta name="twitter:title" content="10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller"><meta name="twitter:description" content="A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Ten backtest findings from three years of US stock data, with the caveats."><meta name="twitter:image" content="https://tiltkiller.com/img/og.jpg"><meta name="twitter:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
+<meta name="twitter:title" content="10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller"><meta name="twitter:description" content="A higher win rate made less money. A trailing 10-day low beat clever exits. One relative-strength check cut drawdown nearly in half. Ten backtest findings, with the caveats."><meta name="twitter:image" content="https://tiltkiller.com/img/og.jpg"><meta name="twitter:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#07090d">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"10 Things That Surprised Me Backtesting a Trading Strategy","description":"A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Ten backtest findings from three years of US stock data, with the caveats.","inLanguage":"en","datePublished":"2026-12-19","dateModified":"2026-12-19","mainEntityOfPage":"https://tiltkiller.com/articles/backtesting-surprises/","image":"https://tiltkiller.com/img/og.jpg","author":{"@type":"Person","name":"ioTrader","url":"https://x.com/ioTrader"},"publisher":{"@type":"Organization","name":"TiltKiller","url":"https://tiltkiller.com/","logo":{"@type":"ImageObject","url":"https://tiltkiller.com/img/ragnar-512.jpg"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"10 Things That Surprised Me Backtesting a Trading Strategy","description":"A higher win rate made less money. A trailing 10-day low beat clever exits. One relative-strength check cut drawdown nearly in half. Ten backtest findings, with the caveats.","inLanguage":"en","datePublished":"2026-12-19","dateModified":"2026-12-19","mainEntityOfPage":"https://tiltkiller.com/articles/backtesting-surprises/","image":"https://tiltkiller.com/img/og.jpg","author":{"@type":"Person","name":"ioTrader","url":"https://x.com/ioTrader"},"publisher":{"@type":"Organization","name":"TiltKiller","url":"https://tiltkiller.com/","logo":{"@type":"ImageObject","url":"https://tiltkiller.com/img/ragnar-512.jpg"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TiltKiller","item":"https://tiltkiller.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://tiltkiller.com/articles/"},{"@type":"ListItem","position":3,"name":"Backtesting surprises","item":"https://tiltkiller.com/articles/backtesting-surprises/"}]}</script>
 <style>
 :root{--bg:#07090d;--card:#0f141c;--text:#e6e9ef;--muted:#8b93a7;--blue:#38bdf8;--line:#1b2330}
@@ -90,7 +90,7 @@ footer .foot-links a:hover{color:var(--blue)}
   <p class="crumb"><a href="/">TiltKiller</a><span class="sep">›</span><a href="/articles/">Articles</a><span class="sep">›</span><span>Backtesting surprises</span></p>
   <p class="kicker">What the data pushed back on</p>
   <h1>10 things that surprised me backtesting a trading strategy</h1>
-  <p class="dek">A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Here are the results I didn’t expect.</p>
+  <p class="dek">A higher win rate made less money. A trailing 10-day low beat clever exits. One relative-strength check cut drawdown nearly in half.</p>
   <p class="meta">December 19, 2026 · <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a></p>
 </header>
 <main>
@@ -111,7 +111,7 @@ footer .foot-links a:hover{color:var(--blue)}
 <p>Breakeven at +1R cut CAGR from 49% to 22%. Plenty of the big winners come back to entry before they run. Keeping the first stop unchanged all day did better than v1.8’s raise after five candles: +328.9R versus +307.1R. Feeling safer was expensive.</p>
 
 <h3 id="s4">4. A trailing 10-day low beat just about every other exit (and flipping it for shorts flopped)</h3>
-<p>I spent a lot of time trying clever exits. Tight intraday trails. Breakeven once a trade was up +1R. A hard five-day max hold. Fixed targets that sold part of the position at 3R. The simple one kept winning: trail under the 10-day low.</p>
+<p>I spent a lot of time trying clever exits. Tight intraday trails. Breakeven once a trade was up +1R. A hard five-day max hold. Fixed targets that sold part of the position at 3R—selling 25% at 3R cut CAGR from 49% to 40%. The simple one kept winning: trail under the 10-day low.</p>
 <p>Big momentum winners take weeks or months to play out, and they pull back for several days along the way. That is normal. A wide, price-based trail like the 10-day low gives a strong trend room to survive those shakeouts. When the trend actually breaks, you still get a clear exit. No guessing. No sitting through a full round-trip back to entry. The clever exits were usually the ones that sold the winners early, or clipped them on noise.</p>
 <p>The short side was a different story. I tried the mirror: trail a multi-day high on shorts. Performance was really bad. Upside trends grind and hold higher lows. Selloffs snap back with short-covering rallies that rip through a multi-day high trail and give the gains back fast. Symmetry looks neat on a whiteboard. In equities it fails.</p>
 
@@ -156,8 +156,9 @@ footer .foot-links a:hover{color:var(--blue)}
 <h3 id="s9">9. A minimum share price hurt</h3>
 <p>I tried a minimum share price filter. It hurt. The cheap names were the big winners. Screening them out for looking “safer” cut the trades that paid for the rest.</p>
 
-<h3 id="s10">10. Fixed profit targets hurt</h3>
-<p>Selling 25% of the position at 3R took CAGR from 49% to 40%. Same idea as chasing a higher win rate: locking in a tidy partial meant selling part of the winners that carried the strategy. Holding the whole position and trailing under the 5-day low did better.</p>
+<h3 id="s10">10. Only buying stocks stronger than QQQ since the open cut drawdown nearly in half</h3>
+<p>From v1.4 to v1.5 I added one simple check: only buy a stock if it was stronger than QQQ since today’s open. Trades went from 568 to 403. Total R went from +372R to +320R. Max drawdown went from 44.3R to 25.4R. The half-years that made money went from “not every one” to all six.</p>
+<p>That was the biggest single drawdown reducer in the whole system. It gave up a bit of total R and cut max drawdown almost in half. One intraday relative-strength filter did more for the rough stretches than a pile of exit tweaks.</p>
 
 <h2 id="mattered">What mattered most</h2>
 <p>Position sizing is the most important variable in trading, and the least recognized. How you set risk per trade belongs in the same written rules; <a href="/articles/progressive-exposure/">progressive exposure</a> is one way to step that risk with recent results. The rest of the edge, in these tests, came from a short list.</p>
@@ -165,9 +166,9 @@ footer .foot-links a:hover{color:var(--blue)}
   <li><strong>Hold the winners.</strong> Trail under the 5-day low and stay until the stop or an earnings sale. A few names did the heavy lifting (SNDK +224R, VST +207R, NET +177R, DELL +146R). A hard five-day max hold cut CAGR in half, from 49% to 26%.</li>
   <li><strong>Give the initial stop room on intraday entries.</strong> 0.75–1 ATR beat a stop parked under the signal candle.</li>
   <li><strong>Enter early.</strong> Entries before about 10:15–10:45.</li>
-  <li><strong>Relative strength picks the stocks.</strong> RS ≥ 0.9 cut trades by about 70% and raised the average trade from 0.49R to 0.64R.</li>
+  <li><strong>Relative strength picks the stocks.</strong> RS ≥ 0.9 cut trades by about 70% and raised the average trade from 0.49R to 0.64R. The intraday version—stronger than QQQ since the open—is surprise #10 above.</li>
   <li><strong>One exit change beat v1.8 on both return and drawdown:</strong> sell on a daily close under the 10 EMA (51% versus 49% CAGR, −9.3% versus −9.9%).</li>
-  <li><strong>For drawdown:</strong> only buy stocks stronger than QQQ since today’s open (v1.4 to v1.5: trades 568 to 403, total R +372R to +320R, max drawdown 44.3R to 25.4R). A cap of at most three new trades a day (v1.0 to v1.4) raised total R from +329R to +372R and cut drawdown from 55R to 44R. A market filter that only entered or held while QQQ was above its daily 10 EMA was in the rules from v1.0.</li>
+  <li><strong>For drawdown:</strong> a cap of at most three new trades a day (v1.0 to v1.4) raised total R from +329R to +372R and cut drawdown from 55R to 44R. A market filter that only entered or held while QQQ was above its daily 10 EMA was in the rules from v1.0.</li>
 </ul>
 <p>From v1.0 to v1.8 the headline went from about +329R with a 55R drawdown to about +324R with a 25R drawdown: similar profit, less than half the drawdown, from a daily cap, the “stronger than QQQ since open” filter, and no entry right before earnings.</p>
 
