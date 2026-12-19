@@ -97,22 +97,26 @@ footer .foot-links a:hover{color:var(--blue)}
 <article>
 <p>I’m <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a>. For about three years of US stock data, from November 2023 to November 2026, I backtested a long-only momentum strategy I call TiltKiller (rules v1.0 through v1.8). The data was daily and 15-minute bars across about 1,600 to 2,600 liquid names, depending on the universe. Daily setups pick the names (Trend Leader, EMA Crossback, MA Undercut and Rally). A 15-minute trigger gets you in. The stop starts under the signal candle’s low, gets raised once after five candles, then trails under the 5-day low after entry day, with a sale before earnings. These are backtest findings, not a pitch for any one feature of the app.</p>
 <p>Two words show up a lot below. <strong>R</strong> is one unit of risk on a trade: the dollars from entry to the initial stop. A trade that makes 3R made three times what you risked. Max drawdown is in R unless I show a percent. <strong>CAGR</strong> is the yearly growth rate from a cash-only account simulation (no margin) at a stated risk per trade. R totals assume every signal is taken. Account percentages do not, because cash runs out. Keep that split in mind when you read the figures.</p>
-<p>The published High Growth Leaders run on the <a href="/backtest/">backtest page</a> is the same family of rules. This article is the pile of surprises that showed up while building it. One more thing up front: backtesting is hard. A change that sounds completely reasonable can cut CAGR drastically. The list below is full of those.</p>
+<p>The published High Growth Leaders run on the <a href="/backtest/">backtest page</a> is the same family of rules. This article is the pile of surprises that showed up while building it.</p>
 
 <h2 id="surprises">The ten surprises</h2>
 
-<h3 id="s1">1. A higher win rate made less money, every time</h3>
+<h3 id="s1">1. Backtesting is really fucking hard (but AI makes it a lot easier)</h3>
+<p>People treat a backtest like a spreadsheet exercise. It isn’t. You need clean historical data across thousands of stocks—daily and 15-minute bars—without lookahead and without quietly baking in hindsight. You have to model a real cash account, not a fantasy where every signal fills, and you have to put slippage in the run instead of pretending fills are free. Even then the strategy is fragile. Change one variable that sounds completely reasonable and CAGR can get cut drastically. A hard five-day max hold cut CAGR in half, from 49% to 26%. Exit plans built to raise the win rate took CAGR from 49% down to 6–10%. Raise the liquidity minimum from $300M to $1B a day and CAGR fell to 3%. None of those ideas are crazy on paper. The data did not care.</p>
+<p>Even with decades of building enterprise software, writing and maintaining a backtest engine—and running clean A/B tests on rule changes—used to be a slow slog. With AI helping write, refactor, and test the backtest code, you can test a hypothesis and kill bad ideas fast instead of trading on assumptions. That is not a free pass. You still have to verify the logic, watch for hindsight bias, and respect the caveats at the bottom of this page. AI speeds up the work. It does not excuse a sloppy test.</p>
+
+<h3 id="s2">2. A higher win rate made less money, every time</h3>
 <p>v1.8 wins only 23% of trades, and it still averages about +0.81R a trade. I tried three exit plans built to raise the win rate into the 37–48% range. At 0.5% risk per trade, cash only, they cut CAGR from 49% down to 6–10%. A 23% win rate is the price of an average trade near +0.8R. The profit comes from a few big winners. Chasing a prettier win rate sold those winners early.</p>
 
-<h3 id="s2">2. A tighter trailing stop wiped out the whole edge</h3>
+<h3 id="s3">3. A tighter trailing stop wiped out the whole edge</h3>
 <p>Trailing under each 15-minute candle’s low took v1.8 from +307R to +0.4R. The win rate nearly doubled, from 23% to 43.5%, because every trade ended on entry day. All of v1.8’s profit came from the 127 trades held overnight. With no ceiling on how tight that trail could get, the same idea went to −49R. Slippage on a stop that close was about 0.05R a trade, and it added up.</p>
 
-<h3 id="s3">3. A trailing 10-day low beat just about every other exit (and flipping it for shorts flopped)</h3>
+<h3 id="s4">4. A trailing 10-day low beat just about every other exit (and flipping it for shorts flopped)</h3>
 <p>I spent a lot of time trying clever exits. Tight intraday trails. A hard five-day max hold. Fixed targets that sold part of the position at 3R—selling 25% at 3R cut CAGR from 49% to 40%. The simple one kept winning: trail under the 10-day low.</p>
 <p>Big momentum winners take weeks or months to play out, and they pull back for several days along the way. That is normal. A wide, price-based trail like the 10-day low gives a strong trend room to survive those shakeouts. When the trend actually breaks, you still get a clear exit. No guessing. No sitting through a full round-trip back to entry. The clever exits were usually the ones that sold the winners early, or clipped them on noise.</p>
 <p>The short side was a different story. I tried the mirror: trail a multi-day high on shorts. Performance was really bad. Upside trends grind and hold higher lows. Selloffs snap back with short-covering rallies that rip through a multi-day high trail and give the gains back fast. Symmetry looks neat on a whiteboard. In equities it fails.</p>
 
-<h3 id="s4">4. The universe of stocks matters a lot</h3>
+<h3 id="s5">5. The universe of stocks matters a lot</h3>
 <p>Starting with the right stock list is one of the highest-leverage choices you make, and it comes before you write an entry rule. Highly liquid names produce smoother trends, cleaner structure, and better follow-through. Thin, choppy names do the opposite.</p>
 <p>I ran v1.8 on a curated list of about 680 names, then on the full liquid universe of 2,663. Diluting the list with weaker names dragged the results down. A written cap of at most three new trades a day filled up with those weaker names once the universe got huge.</p>
 <div class="table-wrap">
@@ -130,7 +134,7 @@ footer .foot-links a:hover{color:var(--blue)}
 </table>
 </div>
 
-<h3 id="s5">5. But the curated list was flattering itself</h3>
+<h3 id="s6">6. But the curated list was flattering itself</h3>
 <p>A 662-name list included 104 theme stocks added after they had already run (APLD, RGTI, OKLO, ASTS, and the rest of that crowd). Those 104 names produced 36% of total R. That’s hindsight dressed up as research.</p>
 <p>The honest replacement was a universe re-picked each day: the top 25% of stocks by six-month return. It matched the curated list, 32.9% versus 32.4% CAGR, with no peeking. Every cutoff from the top 15% to the top 30% landed between 31% and 33% CAGR. Relative strength picks the stocks. A hand-built “theme” list mostly congratulates you for remembering last year’s winners.</p>
 
@@ -144,17 +148,14 @@ footer .foot-links a:hover{color:var(--blue)}
   <p class="note">Simulated results are hypothetical. They are a way to look at the rule.</p>
 </aside>
 
-<h3 id="s6">6. Making extended stocks off-limits removed the best trades</h3>
+<h3 id="s7">7. Making extended stocks off-limits removed the best trades</h3>
 <p>Skipping Trend Leader buys that were far above their averages threw away winners worth about +1.9R to +2.8R each. A cap only helped on pullback setups: skipping buys more than 1.25 ATR above the 10 EMA added about 1.5 points of CAGR and cut drawdown from −11.0% to −9.3%. “Don’t buy extended” sounds careful. On the Trend Leader setup, it was how I deleted the trades that paid for everything.</p>
 
-<h3 id="s7">7. The Strat’s timeframe continuity was a good market filter and a bad stock filter</h3>
+<h3 id="s8">8. The Strat’s timeframe continuity was a good market filter and a bad stock filter</h3>
 <p>As a stock filter, instead of an MA trend rule, it cut total R by 30–40%, and 2026 went negative. The best winners are often bought on a pullback below the week’s or month’s open, which continuity excludes. As a market filter on QQQ or SPY, deciding which days to trade at all, it worked. Same idea. Wrong place.</p>
 
-<h3 id="s8">8. A minimum share price hurt</h3>
+<h3 id="s9">9. A minimum share price hurt</h3>
 <p>I tried a minimum share price filter. It hurt. The cheap names were the big winners. Screening them out for looking “safer” cut the trades that paid for the rest.</p>
-
-<h3 id="s9">9. Earnings-reaction “growth” filters went nowhere</h3>
-<p>Traders love chasing recent big earnings gappers—the names that just blew numbers and gapped hard, the ones everyone expects follow-through from. I filtered for those, figuring I was stacking the deck with real growth. Average trade was about 0R. Basically zero edge. The “growth” label felt like a free look at tomorrow’s winners. In these tests it was noise.</p>
 
 <h3 id="s10">10. Intraday entries matter: the buy trigger is critical</h3>
 <p>Even with the right stock universe and a solid daily setup, how and when you trigger the buy intraday makes a huge difference.</p>
@@ -164,7 +165,7 @@ footer .foot-links a:hover{color:var(--blue)}
 <h2 id="mattered">What mattered most</h2>
 <p>Position sizing is the most important variable in trading, and the least recognized. How you set risk per trade belongs in the same written rules; <a href="/articles/progressive-exposure/">progressive exposure</a> is one way to step that risk with recent results. The rest of the edge, in these tests, came from a short list.</p>
 <ul>
-  <li><strong>Hold the winners.</strong> Trail under the 5-day low and stay until the stop or an earnings sale. A few names did the heavy lifting (SNDK +224R, VST +207R, NET +177R, DELL +146R). A hard five-day max hold cut CAGR in half, from 49% to 26%.</li>
+  <li><strong>Hold the winners.</strong> Trail under the 5-day low and stay until the stop or an earnings sale. A few names did the heavy lifting (SNDK +224R, VST +207R, NET +177R, DELL +146R). A hard five-day max hold cut the edge badly—see surprise #1.</li>
   <li><strong>Give the initial stop room on intraday entries.</strong> 0.75–1 ATR beat a stop parked under the signal candle.</li>
   <li><strong>Relative strength picks the stocks.</strong> RS ≥ 0.9 cut trades by about 70% and raised the average trade from 0.49R to 0.64R.</li>
   <li><strong>The intraday buy trigger is critical.</strong> Entries before about 10:15–10:45, and only buying stocks stronger than QQQ since the open, cut drawdown nearly in half—surprise #10 above.</li>
@@ -172,8 +173,6 @@ footer .foot-links a:hover{color:var(--blue)}
   <li><strong>For drawdown:</strong> a cap of at most three new trades a day (v1.0 to v1.4) raised total R from +329R to +372R and cut drawdown from 55R to 44R. A market filter that only entered or held while QQQ was above its daily 10 EMA was in the rules from v1.0.</li>
 </ul>
 <p>From v1.0 to v1.8 the headline went from about +329R with a 55R drawdown to about +324R with a 25R drawdown: similar profit, less than half the drawdown, from a daily cap, the “stronger than QQQ since open” filter, and no entry right before earnings.</p>
-
-<p>If one theme runs through all of this, it is that backtesting is really hard. You change one variable that sounds completely reasonable, and CAGR can get cut drastically. A hard five-day max hold cut CAGR in half, from 49% to 26%. Build exit plans to raise the win rate and CAGR went from 49% to 6–10%. Raise the liquidity minimum from $300M to $1B a day and CAGR fell to 3%. None of those ideas are crazy on paper. The data did not care.</p>
 
 <h2 id="caveats">Caveats</h2>
 <div class="callout warn">
