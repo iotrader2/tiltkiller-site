@@ -97,7 +97,7 @@ footer .foot-links a:hover{color:var(--blue)}
 <article>
 <p>I’m <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a>. For about three years of US stock data, from November 2023 to November 2026, I backtested a long-only momentum strategy I call TiltKiller (rules v1.0 through v1.8). The data was daily and 15-minute bars across about 1,600 to 2,600 liquid names, depending on the universe. Daily setups pick the names (Trend Leader, EMA Crossback, MA Undercut and Rally). A 15-minute trigger gets you in. The stop starts under the signal candle’s low, gets raised once after five candles, then trails under the 5-day low after entry day, with a sale before earnings. These are backtest findings, not a pitch for any one feature of the app.</p>
 <p>Two words show up a lot below. <strong>R</strong> is one unit of risk on a trade: the dollars from entry to the initial stop. A trade that makes 3R made three times what you risked. Max drawdown is in R unless I show a percent. <strong>CAGR</strong> is the yearly growth rate from a cash-only account simulation (no margin) at a stated risk per trade. R totals assume every signal is taken. Account percentages do not, because cash runs out. Keep that split in mind when you read the figures.</p>
-<p>The published High Growth Leaders run on the <a href="/backtest/">backtest page</a> is the same family of rules. This article is the pile of surprises that showed up while building it.</p>
+<p>The published High Growth Leaders run on the <a href="/backtest/">backtest page</a> is the same family of rules. This article is the pile of surprises that showed up while building it. One more thing up front: backtesting is hard. A change that sounds completely reasonable can cut CAGR drastically. The list below is full of those.</p>
 
 <h2 id="surprises">The ten surprises</h2>
 
@@ -171,6 +171,8 @@ footer .foot-links a:hover{color:var(--blue)}
   <li><strong>For drawdown:</strong> a cap of at most three new trades a day (v1.0 to v1.4) raised total R from +329R to +372R and cut drawdown from 55R to 44R. A market filter that only entered or held while QQQ was above its daily 10 EMA was in the rules from v1.0.</li>
 </ul>
 <p>From v1.0 to v1.8 the headline went from about +329R with a 55R drawdown to about +324R with a 25R drawdown: similar profit, less than half the drawdown, from a daily cap, the “stronger than QQQ since open” filter, and no entry right before earnings.</p>
+
+<p>If one theme runs through all of this, it is that backtesting is really hard. You change one variable that sounds completely reasonable, and CAGR can get cut drastically. Move the stop to breakeven at +1R and CAGR went from 49% to 22%. Build exit plans to raise the win rate and CAGR went from 49% to 6–10%. Raise the liquidity minimum from $300M to $1B a day and CAGR fell to 3%. None of those ideas are crazy on paper. The data did not care.</p>
 
 <h2 id="caveats">Caveats</h2>
 <div class="callout warn">
