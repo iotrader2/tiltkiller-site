@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://tiltkiller.com/articles/backtesting-surprises/">
 <meta property="og:site_name" content="TiltKiller"><meta property="og:locale" content="en_US">
 <meta property="og:type" content="article"><meta property="og:url" content="https://tiltkiller.com/articles/backtesting-surprises/">
-<meta property="article:published_time" content="2026-12-09">
-<meta property="article:modified_time" content="2026-12-09">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-19">
 <meta property="og:title" content="10 Things That Surprised Me Backtesting a Trading Strategy · TiltKiller"><meta property="og:description" content="A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Ten backtest findings from three years of US stock data, with the caveats.">
 <meta property="og:image" content="https://tiltkiller.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TiltKiller: Ragnar the Viking in front of green price candles">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@tiltkillerapp">
@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#07090d">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"10 Things That Surprised Me Backtesting a Trading Strategy","description":"A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Ten backtest findings from three years of US stock data, with the caveats.","inLanguage":"en","datePublished":"2026-12-09","dateModified":"2026-12-09","mainEntityOfPage":"https://tiltkiller.com/articles/backtesting-surprises/","image":"https://tiltkiller.com/img/og.jpg","author":{"@type":"Person","name":"ioTrader","url":"https://x.com/ioTrader"},"publisher":{"@type":"Organization","name":"TiltKiller","url":"https://tiltkiller.com/","logo":{"@type":"ImageObject","url":"https://tiltkiller.com/img/ragnar-512.jpg"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"10 Things That Surprised Me Backtesting a Trading Strategy","description":"A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Ten backtest findings from three years of US stock data, with the caveats.","inLanguage":"en","datePublished":"2026-12-19","dateModified":"2026-12-19","mainEntityOfPage":"https://tiltkiller.com/articles/backtesting-surprises/","image":"https://tiltkiller.com/img/og.jpg","author":{"@type":"Person","name":"ioTrader","url":"https://x.com/ioTrader"},"publisher":{"@type":"Organization","name":"TiltKiller","url":"https://tiltkiller.com/","logo":{"@type":"ImageObject","url":"https://tiltkiller.com/img/ragnar-512.jpg"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TiltKiller","item":"https://tiltkiller.com/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://tiltkiller.com/articles/"},{"@type":"ListItem","position":3,"name":"Backtesting surprises","item":"https://tiltkiller.com/articles/backtesting-surprises/"}]}</script>
 <style>
 :root{--bg:#07090d;--card:#0f141c;--text:#e6e9ef;--muted:#8b93a7;--blue:#38bdf8;--line:#1b2330}
@@ -91,7 +91,7 @@ footer .foot-links a:hover{color:var(--blue)}
   <p class="kicker">What the data pushed back on</p>
   <h1>10 things that surprised me backtesting a trading strategy</h1>
   <p class="dek">A higher win rate made less money. Fixed profit targets and a minimum share price hurt. Here are the results I didn’t expect.</p>
-  <p class="meta">December 9, 2026 · <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a></p>
+  <p class="meta">December 19, 2026 · <a href="https://x.com/ioTrader" target="_blank" rel="noopener">ioTrader</a></p>
 </header>
 <main>
 <article>
@@ -110,11 +110,14 @@ footer .foot-links a:hover{color:var(--blue)}
 <h3 id="s3">3. Moving the stop to breakeven hurt</h3>
 <p>Breakeven at +1R cut CAGR from 49% to 22%. Plenty of the big winners come back to entry before they run. Keeping the first stop unchanged all day did better than v1.8’s raise after five candles: +328.9R versus +307.1R. Feeling safer was expensive.</p>
 
-<h3 id="s4">4. Tight consolidation before the breakout was worse</h3>
-<p>In a 15-minute breakout test, the biggest winners had wider signal candles (about 0.19 ATR versus 0.15) and wider ranges before the signal. A tight pattern puts the stop close, and noise takes it out. The useful filter was the opposite: a signal candle of at least 0.25 ATR. Widening the stop to 1 ATR raised the win rate from 6.5% to 26.7% and cut max drawdown from 1,530R to 287R.</p>
+<h3 id="s4">4. A trailing 10-day low beat just about every other exit (and flipping it for shorts flopped)</h3>
+<p>I spent a lot of time trying clever exits. Tight intraday trails. Breakeven once a trade was up +1R. A hard five-day max hold. Fixed targets that sold part of the position at 3R. The simple one kept winning: trail under the 10-day low.</p>
+<p>Big momentum winners take weeks or months to play out, and they pull back for several days along the way. That is normal. A wide, price-based trail like the 10-day low gives a strong trend room to survive those shakeouts. When the trend actually breaks, you still get a clear exit. No guessing. No sitting through a full round-trip back to entry. The clever exits were usually the ones that sold the winners early, or clipped them on noise.</p>
+<p>The short side was a different story. I tried the mirror: trail a multi-day high on shorts. Performance was really bad. Upside trends grind and hold higher lows. Selloffs snap back with short-covering rallies that rip through a multi-day high trail and give the gains back fast. Symmetry looks neat on a whiteboard. In equities it fails.</p>
 
-<h3 id="s5">5. More stocks made results worse</h3>
-<p>I ran v1.8 on a curated list of about 680 names, then on the full liquid universe of 2,663. The bigger list took more trades and made less money, with a deeper drawdown. A written cap of at most three new trades a day filled up with weaker names once the universe got huge.</p>
+<h3 id="s5">5. The universe of stocks matters a lot</h3>
+<p>Starting with the right stock list is one of the highest-leverage choices you make, and it comes before you write an entry rule. Highly liquid names produce smoother trends, cleaner structure, and better follow-through. Thin, choppy names do the opposite.</p>
+<p>I ran v1.8 on a curated list of about 680 names, then on the full liquid universe of 2,663. Diluting the list with weaker names dragged the results down. A written cap of at most three new trades a day filled up with those weaker names once the universe got huge.</p>
 <div class="table-wrap">
 <table class="compare">
   <caption>v1.8 on a curated list versus the full liquid universe (simulated)</caption>
@@ -136,7 +139,7 @@ footer .foot-links a:hover{color:var(--blue)}
 
 <aside class="cta-box" aria-label="Sign up for TiltKiller">
   <h2>Write the rule. Then see if it survives the data.</h2>
-  <p>TiltKiller shows you each day whether a setup fits the rules you wrote. You make the call on the trade. The same rules can be run in a backtest, including a cash-only account view. Closed beta, invite only. If you aren’t in yet, sign in and ask to be let in.</p>
+  <p>In TiltKiller you create a strategy or use ours, backtest it, get alert triggers on proper setups, and track your trades. You still make the call on the trade. Closed beta, invite only. If you aren’t in yet, sign in and ask to be let in.</p>
   <div class="btn-row">
     <a class="btn" href="https://app.tiltkiller.com">Open TiltKiller (in beta)</a>
     <a class="ghost-btn" href="/backtest/">Backtest results</a>
@@ -161,7 +164,7 @@ footer .foot-links a:hover{color:var(--blue)}
 <ul>
   <li><strong>Hold the winners.</strong> Trail under the 5-day low and stay until the stop or an earnings sale. A few names did the heavy lifting (SNDK +224R, VST +207R, NET +177R, DELL +146R). A hard five-day max hold cut CAGR in half, from 49% to 26%.</li>
   <li><strong>Give the initial stop room on intraday entries.</strong> 0.75–1 ATR beat a stop parked under the signal candle.</li>
-  <li><strong>Enter early on a real candle.</strong> Signal candle at least 0.25 ATR, and entries before about 10:15–10:45.</li>
+  <li><strong>Enter early.</strong> Entries before about 10:15–10:45.</li>
   <li><strong>Relative strength picks the stocks.</strong> RS ≥ 0.9 cut trades by about 70% and raised the average trade from 0.49R to 0.64R.</li>
   <li><strong>One exit change beat v1.8 on both return and drawdown:</strong> sell on a daily close under the 10 EMA (51% versus 49% CAGR, −9.3% versus −9.9%).</li>
   <li><strong>For drawdown:</strong> only buy stocks stronger than QQQ since today’s open (v1.4 to v1.5: trades 568 to 403, total R +372R to +320R, max drawdown 44.3R to 25.4R). A cap of at most three new trades a day (v1.0 to v1.4) raised total R from +329R to +372R and cut drawdown from 55R to 44R. A market filter that only entered or held while QQQ was above its daily 10 EMA was in the rules from v1.0.</li>
@@ -182,8 +185,8 @@ footer .foot-links a:hover{color:var(--blue)}
 </div>
 
 <aside class="cta-box" aria-label="Sign up for TiltKiller">
-  <h2>See which setups fit the rule. Then decide.</h2>
-  <p>TiltKiller shows you each day whether a setup fits your written rules. You make the call. Open the beta to backtest those rules on the same kind of window, including a cash-only account view, and to look at the <a href="/backtest/">published High Growth Leaders results</a>.</p>
+  <h2>Build it. Backtest it. Trade the setups.</h2>
+  <p>Create a strategy or use ours, backtest it, get alert triggers on proper setups, and track your trades. You make the call. Open the beta to run that workflow on the same kind of window, including a cash-only account view, and to look at the <a href="/backtest/">published High Growth Leaders results</a>.</p>
   <div class="btn-row">
     <a class="btn" href="https://app.tiltkiller.com">Open TiltKiller (in beta)</a>
     <a class="ghost-btn" href="/#how-it-works">How TiltKiller works</a>
